@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 
-from . import cache, db, hr, knowledge, llm, retrieval, telemetry
+from . import cache, db, hr, knowledge, llm, retrieval, safety, telemetry
 from .prompt import build_messages
 from .schemas import AskRequest, AskResponse, DocumentRequest
 
@@ -36,9 +36,15 @@ def require_hr(role: str | None) -> None:
 def parse_model_output(text: str) -> tuple[str, list[str]]:
     try:
         data = json.loads(text)
-        return str(data["answer"]), [str(s) for s in data.get("sources", [])]
+        answer = data["answer"]
+        sources = data.get("sources", [])
+        if not isinstance(answer, str) or not answer.strip() or safety.unsafe(answer):
+            return safety.REFUSAL, []
+        if not isinstance(sources, list) or not all(isinstance(item, str) for item in sources):
+            return safety.REFUSAL, []
+        return answer, sources
     except (ValueError, KeyError, TypeError):
-        return text, []
+        return safety.REFUSAL, []
 
 
 @app.get("/health")
