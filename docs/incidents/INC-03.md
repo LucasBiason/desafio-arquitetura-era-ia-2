@@ -32,3 +32,5 @@ O DELETE retirou o benefício da lista, mas sobraram dois trechos no banco. A pe
 Em `app/assistant/knowledge.py`, o laço `for doc_id, title, content, doc_hash in documents` da v1 só visita documentos presentes. O DELETE de trechos dentro desse laço nunca alcança os revogados. A atualização e a remoção também deixam os caches de respostas intactos.
 
 [ADR 0002](../adr/ADR-0002-derivados.md) · Casos `inc03-revogacao` e `inc03-atualizacao`.
+
+Durante a revisão da correção, removemos os cinco documentos da Estrela e os quatro da Boreal em uma instância descartável. As listas ficaram vazias. Ao recriar a API preservando o volume, a inicialização repôs os nove documentos. O critério antigo de carga (`COUNT(*) = 0`) confundia revogação total com um banco novo. A marca transacional `knowledge_seed` resolve esse caso, conferido pelo ensaio de reinicialização descrito no README.

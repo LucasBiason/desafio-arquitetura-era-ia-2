@@ -7,6 +7,10 @@ from . import config
 SCHEMA = f"""
 CREATE EXTENSION IF NOT EXISTS vector;
 
+CREATE TABLE IF NOT EXISTS knowledge_seed (
+    id SMALLINT PRIMARY KEY CHECK (id = 1)
+);
+
 CREATE TABLE IF NOT EXISTS documents (
     tenant_id    TEXT NOT NULL,
     doc_id       TEXT NOT NULL,

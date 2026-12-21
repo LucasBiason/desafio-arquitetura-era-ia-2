@@ -10,7 +10,7 @@ Nível: solução
 
 ## Contexto
 
-No [INC-01](../incidents/INC-01.md), a pergunta de Bruno chegou ao cache antes de chegar à busca que já filtrava a empresa. No [INC-02](../incidents/INC-02.md), até colegas da mesma empresa receberam o saldo de Ana. Há duas decisões aqui. Quem pode aproveitar a resposta? Até quando ela continua válida?
+No [INC-01](../incidents/INC-01.md), a pergunta de Bruno chegou ao cache antes de chegar à busca que já filtrava a empresa. No [INC-02](../incidents/INC-02.md), até colegas da mesma empresa receberam o saldo de Ana. A política de reutilização precisa responder a duas perguntas. Quem pode aproveitar a resposta? Até quando ela continua válida?
 
 ## Opções consideradas
 
