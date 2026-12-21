@@ -24,6 +24,8 @@ No [INC-03](../incidents/INC-03.md), o documento revogado saiu da lista e deixou
 
 A [chave estrangeira](../../app/assistant/db.py) de `chunks` para o par empresa e documento usa `ON DELETE CASCADE`. A remoção alcança inclusive o último documento de uma empresa. A unicidade de empresa, documento e posição impede duplicação. O cliente só recebe sucesso após o commit.
 
+A carga inicial registra uma marca persistente na tabela `knowledge_seed`, na mesma transação que importa e indexa os documentos iniciais. Uma base vazia após revogação continua vazia nos reinícios. Uma falha durante a primeira carga reverte também a marca e permite uma nova tentativa.
+
 ## Consequências
 
 Uma falha de embedding reverte a publicação e conserva a versão anterior. A transação permanece aberta durante a vetorização e uma alteração legítima esfria o cache da empresa. O exercício cobre operações em sequência. Com consultas simultâneas, uma resposta iniciada antes da mudança ainda pode terminar depois dela. Uma revisão da base validada também no momento da gravação seria o próximo controle para esse cenário.
@@ -31,3 +33,5 @@ Uma falha de embedding reverte a publicação e conserva a versão anterior. A t
 ## Evidência
 
 `inc03-revogacao` testa uma pergunta repetida e uma inédita após a exclusão. `inc03-atualizacao` aquece o cache com R$ 150,00 e exige R$ 200,00 depois da troca, com a fonte correta. Os dois casos [restauram os documentos](../../evals/clients.py).
+
+A [verificação de reinicialização](../../evals/seed_restart.py) remove os documentos iniciais das duas empresas em ambiente descartável, reinicia a aplicação preservando o volume, confere que as listas continuam vazias e restaura os documentos originais pela API.

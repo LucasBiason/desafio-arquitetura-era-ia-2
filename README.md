@@ -106,6 +106,8 @@ A tag `v1-baseline` conserva a aplicação original. A [referência](evals/basel
 
 Cada rodada cria um JSON em `$XDG_STATE_HOME/vereda-rh/` ou, por padrão, em `~/.local/state/vereda-rh/`. O relatório contém `started_at` e uma lista `items` com `id`, `category`, `status` e, quando aplicável, `incident`, `reason` e `evidence`. Um caso pode passar (`PASS`), falhar em uma condição (`FAIL`) ou ficar sem avaliação válida (`ERROR`). A saída do gate mostra o estado de referência e o atual. O processo retorna zero só quando aprova.
 
+Em uma cópia descartável já inicializada com a seed, o ensaio adicional `python3 -m evals.seed_restart --isolated` verifica a revogação total após reiniciar a API e restaura os documentos de demonstração. O workflow também executa essa verificação.
+
 ### Como verificar uma reprovação
 
 Use **um segundo clone descartável**. Os comandos abaixo trocam só a aplicação nesse clone. Execute na revisão corrigida, com a tag local disponível e o arquivo de ambiente já preparado.
@@ -137,7 +139,7 @@ O [workflow de qualidade](.github/workflows/qualidade.yml) executa os testes da 
 | Execução exigida | Situação |
 |---|---|
 | Aprovação na `main` | Pendente de integração e execução no fork. |
-| Reprovação com uma correção desfeita | Pendente de execução em uma branch de teste no fork. |
+| Reprovação com uma correção desfeita | [Execução da contraprova do cache exato](https://github.com/LucasBiason/desafio-arquitetura-era-ia-2/actions/runs/50895507490), que detectou o INC-01. |
 
 ## Mapa de decisões
 

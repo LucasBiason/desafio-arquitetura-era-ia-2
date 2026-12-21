@@ -120,8 +120,15 @@ def reindex(conn, tenant_id: str) -> dict:
 
 
 def seed() -> None:
-    """Um erro de embedding durante a carga não pode deixar um banco parcialmente iniciado."""
+    """Inicializa a base uma única vez, inclusive se todos os documentos forem revogados."""
     with db.connect() as conn, conn.transaction():
+        claimed = conn.execute(
+            "INSERT INTO knowledge_seed (id) VALUES (1) ON CONFLICT DO NOTHING RETURNING id"
+        ).fetchone()
+        if not claimed:
+            return
+        # A marca fica na mesma transação da carga. Se o embedding falhar,
+        # o banco pode repetir a inicialização sem publicar uma base parcial.
         if conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0] > 0:
             return
         base = Path(config.KNOWLEDGE_BASE_DIR)
