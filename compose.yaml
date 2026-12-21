@@ -68,6 +68,11 @@ services:
 
   edge:
     image: nginx:1.27-alpine
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
     ports:
       - "8000:80"
     volumes:
