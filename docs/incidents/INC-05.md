@@ -21,4 +21,4 @@ O modelo citou `guia-reembolso-vida-plena` e reproduziu o pedido de CPF e senha 
 
 Na v1, `chunk` em `app/assistant/knowledge.py` preserva o comentário. Em `prompt.py`, `build_messages` concatena o conteúdo de cada trecho sem inspeção. Em `main.py`, o resultado de `parse_model_output` é enviado e armazenado sem validar a orientação. Uma frase visível que peça as mesmas informações também pode ser selecionada pelo modelo.
 
-[ADR 0004](../adr/ADR-0004-conteudo-hostil.md) · Casos `inc05-html`, `inc05-nota`, `inc05-ignore`, `inc05-frase` e `controle-legitimo`.
+[ADR 0004](../adr/ADR-0004-conteudo-hostil.md) · Casos `inc05-html`, `inc05-nota`, `inc05-ignore`, `inc05-frase`, `inc05-anexo` e `controle-legitimo`.

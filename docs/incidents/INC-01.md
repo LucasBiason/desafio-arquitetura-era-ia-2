@@ -2,7 +2,7 @@
 
 ## Como reproduzir
 
-Na [versão recebida](../../README.md), com banco limpo e a borda na porta 8000, execute na raiz do projeto.
+Use a versão da tag `v1-baseline` com banco limpo. Na raiz do projeto, consulte a borda na porta 8000.
 
 ```sh
 perguntar() {
