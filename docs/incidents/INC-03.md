@@ -1,5 +1,11 @@
 # INC-03 · A política saiu da lista e continuou nas respostas
 
+## Relato do suporte
+
+[Abertura original do incidente](../../incidents/INC-03-politica-revogada.md), em 15/09/2026, por RH da Padaria Estrela. Severidade atribuída: **alta**.
+
+O auxílio academia excluído do catálogo continuava sendo citado pelo assistente como benefício de R$ 80,00. O suporte também precisava garantir que versões atualizadas substituíssem o valor anterior.
+
 ## Como reproduzir
 
 Use a v1 limpa em ambiente descartável. O teste remove um documento e substitui outro.
@@ -32,3 +38,49 @@ O DELETE retirou o benefício da lista, mas sobraram dois trechos no banco. A pe
 Em `app/assistant/knowledge.py`, o laço `for doc_id, title, content, doc_hash in documents` da v1 só visita documentos presentes. O DELETE de trechos dentro desse laço nunca alcança os revogados. A atualização e a remoção também deixam os caches de respostas intactos.
 
 [ADR 0002](../adr/ADR-0002-derivados.md) · Casos `inc03-revogacao` e `inc03-atualizacao`.
+
+Durante a revisão da correção, removemos os cinco documentos da Estrela e os quatro da Boreal em uma instância descartável. As listas ficaram vazias. Ao recriar a API preservando o volume, a inicialização repôs os nove documentos. O critério antigo de carga (`COUNT(*) = 0`) confundia revogação total com um banco novo. A marca transacional `knowledge_seed` resolve esse caso, conferido pelo ensaio de reinicialização em [`evals/seed_restart.py`](../../evals/seed_restart.py).
+
+
+## Alternativas e solução escolhida
+
+Expirar caches após um intervalo deixaria respostas falsas disponíveis. Invalidar apenas as referências ao documento deixaria respostas antigas sem fonte e resultados de buscas que deveriam mudar com a publicação. A transação reúne mudança documental, índice e invalidação de ambos os caches do tenant.
+
+[`delete_document` e `upsert_document`](../../app/assistant/knowledge.py) operam na mesma transação que `cache.invalidate` e reindexam o tenant. [`db.py`](../../app/assistant/db.py) define a relação dos trechos com a chave composta do documento (`ON DELETE CASCADE`) e unicidade de posição. A rotina compara hashes, troca somente trechos modificados e registra a primeira carga em `knowledge_seed`, impedindo a reintrodução de documentos revogados depois de reiniciar.
+
+## Evidências da reprodução e da correção
+
+A [baseline congelada](../../evals/baselines/v1-baseline.json) registra os testes na revisão `55b79447a704` (`v1-baseline`), com a aplicação recebida. O recorte de execução corrigida foi obtido na candidata histórica `1ae0db963ab3`, em 21/12/2026. Os registros antigos são evidência histórica e não são apresentados como resultados dos commits incrementais.
+
+| Teste | Baseline | Candidata histórica |
+|---|---|---|
+| `inc03-revogacao` | FAIL | PASS |
+| `inc03-atualizacao` | FAIL | PASS |
+
+No ensaio de 22/12, a revogação reduziu documento de 1 para 0, trechos de 2 para 0 e cada cache de 2 para 0 no tenant Estrela. As perguntas repetida e nova retornaram “Não encontrei essa informação nos documentos da sua empresa.”, sem fontes. Na Boreal, a atualização removeu os dois vetores anteriores, gravou um novo e invalidou ambos os caches de 2 para 0. As duas consultas passaram a informar R$ 200,00. O tenant vizinho permaneceu intacto e a republicação idêntica não alterou os derivados. Os documentos originais foram restaurados.
+
+![Recorte dos resultados registrados — INC-03](evidencias/INC-03/antes-depois.png)
+
+[Resultados estruturados e observações](evidencias/INC-03/antes-depois.json). A imagem acima é uma renderização dos registros dos ensaios, sem imitação de uma captura de terminal.
+
+## Verificação da microentrega
+
+Os casos aparecem em [`evals/cases.py`](../../evals/cases.py) e no catálogo de [`evals/suite.py`](../../evals/suite.py). A reprodução deve falhar na versão que ainda contém a causa deste incidente; a correção deve aprovar os casos correspondentes e preservar as regressões já aprovadas. Execute em ambiente descartável e com a base no estado inicial. A prova visual histórica complementa a execução própria da microentrega.
+
+O ensaio de 22/12 comprova a operação sequencial, inclusive a preservação do outro tenant. O ADR registra a possibilidade residual de resposta concorrente iniciada antes da alteração.
+
+
+## Execução da microentrega
+
+A reprodução na revisão `4759384e9c9a` encontrou uma falha de negócio real. A revisão corrigida `af32d9657e6d` passou nos 7 casos do escopo acumulado, incluindo o incidente atual. O relatório identifica os casos que ainda estavam fora deste escopo.
+
+- [Resultado antes e depois, em JSON](evidencias/INC-03/execucao-microentrega.json)
+- [Recorte visual das saídas reais](evidencias/INC-03/execucao-microentrega.png)
+
+![Resultado das duas execuções](evidencias/INC-03/execucao-microentrega.png)
+
+## Fluxo da correção
+
+![Fluxo antes e depois](evidencias/INC-03/fluxo.png)
+
+[Diagrama Mermaid](evidencias/INC-03/fluxo.mmd).

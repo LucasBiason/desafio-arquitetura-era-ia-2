@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph A["Antes · versão recebida"]
+        direction LR
+        A1["RH publica ou revoga<br/>Altera catálogo de documentos"]
+        A2["Reindexação parcial<br/>Revogado não entra no laço"]
+        A1 --> A2
+        A3["Derivados antigos<br/>Trechos e caches podem sobreviver"]
+        A2 --> A3
+        A4["Resposta<br/>Informação desatualizada"]
+        A3 --> A4
+    end
+    subgraph D["Depois · microentrega"]
+        direction LR
+        D1["RH publica ou revoga<br/>Transação no Postgres"]
+        D2["Documentos e índice<br/>FK em cascata, hash e novos vetores"]
+        D1 --> D2
+        D3["Caches do tenant<br/>Invalidação na mesma transação"]
+        D2 --> D3
+        D4["Resultado<br/>Consulta sequencial vê os dados atuais"]
+        D3 --> D4
+    end
+    A -.- D
+    %% Na inicialização, a marca knowledge_seed impede que documentos revogados retornem após um restart.
+    classDef before fill:#fff6f4,stroke:#c75b49,color:#47241f
+    classDef after fill:#eef8f3,stroke:#368259,color:#173b27
+    class A1,A2,A3,A4 before
+    class D1,D2,D3,D4 after
