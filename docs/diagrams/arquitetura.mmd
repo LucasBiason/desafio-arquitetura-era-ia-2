@@ -1,0 +1,8 @@
+flowchart LR
+    U["Colaborador e RH"] -->|HTTP| E["Borda nginx<br/>Identidade e papel"]
+    E -->|HTTP| A["Assistente<br/>FastAPI"]
+    A -->|SQL| P[("Postgres e pgvector<br/>Documentos, trechos e caches")]
+    A -->|Cadastro pessoal| H["RH simulado"]
+    A -->|Embeddings e chat| L["Provider simulado"]
+    A -->|OTLP HTTP| C["Collector<br/>Filtro de privacidade"]
+    C -->|OTLP HTTP| J["Jaeger"]

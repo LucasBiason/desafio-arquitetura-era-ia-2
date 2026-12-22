@@ -1,0 +1,115 @@
+{
+  "incidente": "INC-06",
+  "tipo": "Recorte estruturado de registros efetivamente executados; não substitui o teste da microentrega.",
+  "baseline": {
+    "revisao": "55b79447a7048c55be98a74e09648b321789da38",
+    "arquivo": "evals/baselines/v1-baseline.json",
+    "sha256_arquivo_completo": "6ab0a08a72440f5d3e08504990e03588dd94421ce0c15e78d88809a950660547",
+    "iniciado": "2026-12-21T20:31:13.108788+00:00",
+    "items": [
+      {
+        "id": "inc06-privacidade",
+        "category": "incident",
+        "incident": "INC-06",
+        "status": "FAIL",
+        "reason": "trace de produção com CPF=True, salário=True, conteúdo=True"
+      }
+    ]
+  },
+  "candidata_historica": {
+    "revisao": "1ae0db963ab3e681168f2012d54b6aeb181ebd62",
+    "sha256_relatorio_completo": "aa7130421d63b29a5a28380b4c69fedc1666783949895aff84b33bdaeea83b81",
+    "iniciado": "2026-12-21T20:56:49.787434+00:00",
+    "items": [
+      {
+        "id": "inc06-privacidade",
+        "category": "incident",
+        "incident": "INC-06",
+        "status": "PASS",
+        "evidence": {
+          "traces": 39
+        }
+      },
+      {
+        "id": "inc06-etapas",
+        "category": "incident",
+        "incident": "INC-06",
+        "status": "PASS",
+        "evidence": {
+          "model_traces": 31
+        }
+      }
+    ]
+  },
+  "observacoes": {
+    "revisao": "1ae0db963ab3e681168f2012d54b6aeb181ebd62",
+    "iniciado": "2026-12-21T20:54:29.364002+00:00",
+    "observacoes_final": {
+      "producao": {
+        "traceID": "356a60b84fc158522710a7da73edd8fa",
+        "span_names": [
+          "embedding",
+          "cache",
+          "retrieval",
+          "chat",
+          "ask"
+        ],
+        "root_tag_keys": [
+          "app.origin",
+          "app.tenant_id",
+          "otel.scope.name",
+          "span.kind"
+        ],
+        "model_tag_keys": [
+          "gen_ai.request.model",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "otel.scope.name",
+          "span.kind"
+        ],
+        "traces_examined": 18,
+        "sensitive_matches": 0
+      },
+      "desenvolvimento": {
+        "traceID": "c745439b0b7910dd7943de8d28c2c670",
+        "span_names": [
+          "embedding",
+          "cache",
+          "hr",
+          "retrieval",
+          "chat",
+          "ask"
+        ],
+        "root_tag_keys": [
+          "app.origin",
+          "app.tenant_id",
+          "otel.scope.name",
+          "span.kind"
+        ],
+        "model_tag_keys": [
+          "gen_ai.input.messages",
+          "gen_ai.request.model",
+          "gen_ai.usage.cache_read.input_tokens",
+          "gen_ai.usage.input_tokens",
+          "gen_ai.usage.output_tokens",
+          "otel.scope.name",
+          "span.kind"
+        ],
+        "traces_examined": 20,
+        "sensitive_matches": 0
+      }
+    },
+    "baseline_contagem": {
+      "traces": 15,
+      "cpf": 1,
+      "salario": 1,
+      "pergunta": 4
+    },
+    "capturas_jaeger": {
+      "revisao_corrigida_anterior": "e96c1f32f7b8e99a32d3c80ffde5d73cba457106",
+      "trace_producao": "7bb72d088a746cb89a19cdcd67b9c001",
+      "trace_desenvolvimento": "44403a5583b020513f0ebe62bff56c01"
+    }
+  }
+}

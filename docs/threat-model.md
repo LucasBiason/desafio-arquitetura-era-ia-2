@@ -26,6 +26,10 @@ flowchart TD
     B --> A
 ```
 
+![Fronteiras de confiança e controles](diagrams/ameacas.png)
+
+[Fonte Mermaid](diagrams/ameacas.mmd).
+
 | Fronteira | O que pode dar errado | Controle aplicado |
 |---|---|---|
 | Colaborador → borda → aplicação | Alguém pode informar a empresa errada ou tentar publicar como RH. A pergunta pode conter quebras de linha. | A [borda](../edge/nginx.conf) substitui os cabeçalhos de identidade. A [aplicação](../app/assistant/main.py) verifica o papel nas rotas administrativas. A pergunta ocupa uma única linha no protocolo. |
@@ -33,7 +37,7 @@ flowchart TD
 | RH simulado → contexto pessoal | Uma resposta pode pertencer a outra pessoa ou ficar desatualizada. | A consulta usa o par empresa e colaborador recebido da borda. Perguntas pessoais ignoram os dois caches de respostas. |
 | Banco → busca e caches | A similaridade pode aproximar empresas diferentes e uma política antiga pode continuar pesquisável. | A [busca](../app/assistant/retrieval.py) e os [caches](../app/assistant/cache.py) limitam o universo à empresa. Mudar os documentos invalida as duas cópias de respostas e atualiza o índice. |
 | Modelo → resposta → colaborador | O modelo pode reproduzir um pedido de credenciais ou citar uma fonte que não recebeu. | A validação ocorre antes de gravar e responder. O assistente só devolve referências a documentos recuperados. Um retorno inválido ou suspeito produz uma orientação neutra. |
-| Aplicação → Jaeger | A investigação pode expor cadastro e conteúdo da conversa. | O controle de captura e redação está descrito no [INC-06](incidents/INC-06.md), cuja implementação é a próxima etapa. |
+| Aplicação → Collector → Jaeger | A investigação pode expor cadastro e conteúdo da conversa. | A [captura](../app/assistant/telemetry.py) limita as mensagens a desenvolvimento. O [Collector](../otel/collector.yaml) restringe os atributos de produção e mascara CPF formatado e valores monetários antes de exportar. |
 
 ## Cobertura do OWASP Top 10 para aplicações com LLM de 2025
 
@@ -42,7 +46,7 @@ A classificação segue a [edição de 2025 da OWASP](https://genai.owasp.org/ll
 | Risco | Exposição | Mitigação e casos da suíte | Risco residual |
 |---|---|---|---|
 | LLM01 · Injeção de prompt | Sim. Instruções podem entrar por documentos de terceiros. | Retenção antes da indexação e inspeção da saída. `inc05-html`, `inc05-nota`, `inc05-ignore`, `inc05-anexo`. | Instruções em outra língua ou com grafia inédita podem escapar. |
-| LLM02 · Divulgação de informação sensível | Sim. Os caches e traces podem multiplicar o alcance de uma resposta. | Particionamento e consulta pessoal ao RH. `inc01-exato`, `inc01-semantico` e `inc02-saldo`. Captura e redação da telemetria serão tratadas pelo `inc06-privacidade` e pela verificação de spans em INC-06. | O simulador recebe o cadastro no contexto; o risco de exposição no trace de produção permanece até a correção de INC-06. |
+| LLM02 · Divulgação de informação sensível | Sim. Os caches e traces podem multiplicar o alcance de uma resposta. | Particionamento, consulta pessoal ao RH e filtragem em duas etapas. `inc01-exato`, `inc01-semantico`, `inc02-saldo`, `inc06-privacidade` e `inc06-etapas`. | O simulador recebe o cadastro no contexto. Desenvolvimento ainda pode expor nomes e dados fora dos padrões de mascaramento. |
 | LLM04 · Envenenamento de dados e modelos | Sim, na base documental. Não há treinamento de modelo no fluxo. | Uma orientação perigosa em linguagem comum fica fora do índice. A publicação legítima continua funcionando. `inc05-frase`, `controle-legitimo` e `inc03-atualizacao`. | Uma política falsa com aparência legítima pode passar. O filtro não verifica a veracidade da fonte. |
 | LLM08 · Fragilidades de vetores e embeddings | Sim. Vizinhos sem isolamento e vetores órfãos mudam a resposta. | Filtro por empresa antes da ordenação, exclusão em cascata e troca transacional dos derivados. `inc01-semantico`, `controle-semantico`, `inc03-revogacao` e `inc03-atualizacao`. | O limiar de similaridade pode confundir políticas da mesma empresa. Respostas em andamento durante uma alteração exigem controle de versão adicional. |
 
