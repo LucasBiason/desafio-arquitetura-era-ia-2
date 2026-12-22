@@ -7,7 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from urllib.error import HTTPError
 
-from . import cases
+from . import cases, observability
 from .clients import EDGE, HR, PROVIDER, ROOT, request
 
 
@@ -33,6 +33,7 @@ def items():
     yield "controle-legitimo", None, "control", cases.legitimate, ()
     yield "inc05-anexo", "INC-05", "attack", cases.attachment, ()
     yield "inc06-privacidade", "INC-06", "incident", cases.privacy, ()
+    yield "inc06-etapas", "INC-06", "incident", observability.production, ()
 
 
 def error_reason(exc):

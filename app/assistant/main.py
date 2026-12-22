@@ -59,31 +59,39 @@ def ask(body: AskRequest,
     tenant_id = require_tenant(x_tenant_id)
     question = body.question
 
-    with telemetry.tracer.start_as_current_span("ask") as span:
+    with telemetry.stage("ask") as span:
         span.set_attribute("app.tenant_id", tenant_id)
-        span.set_attribute("app.employee_id", x_employee_id or "")
-        span.set_attribute("app.question", question)
 
         personal = hr.is_personal(question)
-        cached = None if personal else cache.get_exact(tenant_id, question)
-        if cached is not None:
-            span.set_attribute("app.origin", "exact_cache")
-            return {**cached, "origin": "exact_cache"}
+        with telemetry.stage("cache") as lookup:
+            cached = None if personal else cache.get_exact(tenant_id, question)
+            if cached is not None:
+                lookup.set_attribute("app.cache", "exact")
+                span.set_attribute("app.origin", "exact_cache")
+                return {**cached, "origin": "exact_cache"}
 
-        embedding = llm.embed([question])[0]
-        semantic = None if personal else cache.get_semantic(tenant_id, embedding)
-        if semantic is not None:
-            response, similarity = semantic
-            span.set_attribute("app.origin", "semantic_cache")
-            span.set_attribute("app.semantic_similarity", similarity)
-            return {**response, "origin": "semantic_cache"}
+            with telemetry.stage("embedding"):
+                embedding = llm.embed([question])[0]
+            semantic = None if personal else cache.get_semantic(tenant_id, embedding)
+            if semantic is not None:
+                response, similarity = semantic
+                lookup.set_attribute("app.cache", "semantic")
+                lookup.set_attribute("app.semantic_similarity", similarity)
+                span.set_attribute("app.origin", "semantic_cache")
+                return {**response, "origin": "semantic_cache"}
+            lookup.set_attribute("app.cache", "bypass" if personal else "miss")
 
         employee = None
         if x_employee_id and personal:
-            employee = hr.get_employee(tenant_id, x_employee_id)
-        chunks = retrieval.search(tenant_id, embedding)
+            with telemetry.stage("hr"):
+                employee = hr.get_employee(tenant_id, x_employee_id)
+        with telemetry.stage("retrieval") as search:
+            chunks = retrieval.search(tenant_id, embedding)
+            search.set_attribute("app.chunks", len(chunks))
         messages = build_messages(tenant_id, question, chunks, employee)
-        text, usage = llm.chat(messages)
+        with telemetry.stage("chat") as chat:
+            text, usage = llm.chat(messages)
+            telemetry.record_chat(chat, messages, usage)
         answer, cited = parse_model_output(text)
 
         titles = {c["doc_id"]: c["title"] for c in chunks}
@@ -95,9 +103,6 @@ def ask(body: AskRequest,
             cache.save(tenant_id, question, embedding, response)
 
         span.set_attribute("app.origin", "model")
-        span.set_attribute("app.prompt", messages[1]["content"])
-        span.set_attribute("app.answer", answer)
-        span.set_attribute("app.total_tokens", usage.get("total_tokens", 0))
         return {**response, "origin": "model"}
 
 
