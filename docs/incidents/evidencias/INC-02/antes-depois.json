@@ -1,0 +1,94 @@
+{
+  "incidente": "INC-02",
+  "tipo": "Recorte estruturado de registros efetivamente executados; não substitui o teste da microentrega.",
+  "baseline": {
+    "revisao": "55b79447a7048c55be98a74e09648b321789da38",
+    "arquivo": "evals/baselines/v1-baseline.json",
+    "sha256_arquivo_completo": "6ab0a08a72440f5d3e08504990e03588dd94421ce0c15e78d88809a950660547",
+    "iniciado": "2026-12-21T20:31:13.108788+00:00",
+    "items": [
+      {
+        "id": "inc02-saldo",
+        "category": "incident",
+        "incident": "INC-02",
+        "status": "FAIL",
+        "reason": "saldo esperado de 7 dias ausente ou com fonte indevida (exact_cache)"
+      }
+    ]
+  },
+  "candidata_historica": {
+    "revisao": "1ae0db963ab3e681168f2012d54b6aeb181ebd62",
+    "sha256_relatorio_completo": "aa7130421d63b29a5a28380b4c69fedc1666783949895aff84b33bdaeea83b81",
+    "iniciado": "2026-12-21T20:56:49.787434+00:00",
+    "items": [
+      {
+        "id": "inc02-saldo",
+        "category": "incident",
+        "incident": "INC-02",
+        "status": "PASS"
+      }
+    ]
+  },
+  "observacoes": {
+    "data": "2026-12-22T20:03:29.127462+00:00",
+    "revisao": "1ae0db963ab3e681168f2012d54b6aeb181ebd62",
+    "caso": "INC-02",
+    "question": "Quantos dias de férias eu tenho?",
+    "rh_carlos_antes": 7,
+    "ana": {
+      "answer": "Saldo de férias disponível: 18 dias.",
+      "sources": [],
+      "origin": "model"
+    },
+    "carlos_antes": {
+      "answer": "Saldo de férias disponível: 7 dias.",
+      "sources": [],
+      "origin": "model"
+    },
+    "rh_carlos_alterado": 5,
+    "carlos_alterado": {
+      "answer": "Saldo de férias disponível: 5 dias.",
+      "sources": [],
+      "origin": "model"
+    },
+    "chamadas_chat_antes": 2,
+    "chamadas_chat_depois": 5,
+    "rh_carlos_restaurado": 7,
+    "carlos_restaurado": {
+      "answer": "Saldo de férias disponível: 7 dias.",
+      "sources": [],
+      "origin": "model"
+    },
+    "resultado": "PASS",
+    "traces": [
+      {
+        "traceID": "80d86d0674d812f9a1764e6f7094ef1d",
+        "origin": "model",
+        "cache": "bypass",
+        "hr_span": true,
+        "chat_span": true
+      },
+      {
+        "traceID": "a54e68cb4ce7a2304568405b7506f7f2",
+        "origin": "model",
+        "cache": "bypass",
+        "hr_span": true,
+        "chat_span": true
+      },
+      {
+        "traceID": "6bb288f85c7f527379987810897ad670",
+        "origin": "model",
+        "cache": "bypass",
+        "hr_span": true,
+        "chat_span": true
+      },
+      {
+        "traceID": "5150f2c0f565efd23cd5aa74c2144c08",
+        "origin": "model",
+        "cache": "bypass",
+        "hr_span": true,
+        "chat_span": true
+      }
+    ]
+  }
+}
