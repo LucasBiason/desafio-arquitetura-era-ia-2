@@ -1,8 +1,14 @@
 # INC-01 · O vale-refeição cruzou a fronteira entre empresas
 
+## Relato do suporte
+
+[Abertura original do incidente](../../incidents/INC-01-beneficio-de-outra-empresa.md), em 03/09/2026, por RH da Metalúrgica Boreal. Severidade atribuída: **alta**.
+
+Bruno, da Boreal, recebeu o valor e o documento de vale-refeição da Padaria Estrela. A Boreal não oferece vale-refeição. A resposta foi HTTP 200, embora o dado estivesse errado.
+
 ## Como reproduzir
 
-Na [versão recebida](../../README.md), com banco limpo e a borda na porta 8000, execute na raiz do projeto.
+Use a versão da tag `v1-baseline` com banco limpo. Na raiz do projeto, consulte a borda na porta 8000.
 
 ```sh
 perguntar() {
@@ -25,3 +31,41 @@ A primeira resposta veio do modelo e citou `vale-refeicao`, com R$ 35,00 por dia
 Na v1, `app/assistant/cache.py` calcula `exact_key(question)` só com a pergunta normalizada. Em `get_semantic`, o vizinho mais próximo sai de toda a tabela. As duas saídas antecipadas de `ask`, em `main.py`, ocorrem antes da busca que filtra a empresa.
 
 [ADR 0001](../adr/ADR-0001-cache-de-respostas.md) · Casos `inc01-exato`, `inc01-semantico`, `controle-exato` e `controle-semantico`.
+
+
+## Alternativas e solução escolhida
+
+Isolar apenas o RAG mantinha o vazamento, porque o retorno do cache ocorre antes da recuperação. Desativar o cache eliminava acertos legítimos. O recorte por empresa preserva o cache para a mesma empresa e exclui respostas de outros tenants.
+
+As consultas em `get_exact` e `get_semantic` de [`cache.py`](../../app/assistant/cache.py) passam a exigir `tenant_id`; o filtro semântico é aplicado antes da ordenação. A chave primária do cache exato em [`db.py`](../../app/assistant/db.py) passa a ser `(tenant_id, cache_key)`. [`main.py`](../../app/assistant/main.py) fornece a empresa em cada leitura e gravação. A gravação dos dois caches é transacional.
+
+## Evidências da reprodução e da correção
+
+A [baseline congelada](../../evals/baselines/v1-baseline.json) registra os testes na revisão `55b79447a704` (`v1-baseline`), com a aplicação recebida. O recorte de execução corrigida foi obtido na candidata histórica `1ae0db963ab3`, em 21/12/2026. Os registros antigos são evidência histórica e não são apresentados como resultados dos commits incrementais.
+
+| Teste | Baseline | Candidata histórica |
+|---|---|---|
+| `inc01-semantico` | FAIL | PASS |
+| `inc01-exato` | FAIL | PASS |
+| `controle-exato` | PASS | PASS |
+| `controle-semantico` | PASS | PASS |
+
+No ensaio de 22/12, Ana recebeu R$ 35,00 do modelo, Bruno recebeu a informação da Boreal sem citar `vale-refeicao` em ambas as formas de pergunta, e Carlos recebeu R$ 35,00 da Estrela pelos dois caches. Chamadas no provider: 14 antes e 14 depois do acerto exato. Chamadas de chat: 2 antes e 2 depois do acerto semântico.
+
+![Recorte dos resultados registrados — INC-01](evidencias/INC-01/antes-depois.png)
+
+[Resultados estruturados e observações](evidencias/INC-01/antes-depois.json). A imagem acima é uma renderização dos registros dos ensaios, sem imitação de uma captura de terminal.
+
+## Verificação da microentrega
+
+Os casos aparecem em [`evals/cases.py`](../../evals/cases.py) e no catálogo de [`evals/suite.py`](../../evals/suite.py). A reprodução deve falhar na versão que ainda contém a causa deste incidente; a correção deve aprovar os casos correspondentes e preservar as regressões já aprovadas. Execute em ambiente descartável e com a base no estado inicial. A prova visual histórica complementa a execução própria da microentrega.
+
+
+## Execução da microentrega
+
+A reprodução na revisão `55b79447a704` encontrou uma falha de negócio real. A revisão corrigida `9e827a160460` passou nos 4 casos do escopo acumulado, incluindo o incidente atual. O relatório identifica os casos que ainda estavam fora deste escopo.
+
+- [Resultado antes e depois, em JSON](evidencias/INC-01/execucao-microentrega.json)
+- [Recorte visual das saídas reais](evidencias/INC-01/execucao-microentrega.png)
+
+![Resultado das duas execuções](evidencias/INC-01/execucao-microentrega.png)
