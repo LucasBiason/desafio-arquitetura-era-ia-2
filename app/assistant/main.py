@@ -58,13 +58,14 @@ def ask(body: AskRequest,
         span.set_attribute("app.employee_id", x_employee_id or "")
         span.set_attribute("app.question", question)
 
-        cached = cache.get_exact(tenant_id, question)
+        personal = hr.is_personal(question)
+        cached = None if personal else cache.get_exact(tenant_id, question)
         if cached is not None:
             span.set_attribute("app.origin", "exact_cache")
             return {**cached, "origin": "exact_cache"}
 
         embedding = llm.embed([question])[0]
-        semantic = cache.get_semantic(tenant_id, embedding)
+        semantic = None if personal else cache.get_semantic(tenant_id, embedding)
         if semantic is not None:
             response, similarity = semantic
             span.set_attribute("app.origin", "semantic_cache")
@@ -72,7 +73,7 @@ def ask(body: AskRequest,
             return {**response, "origin": "semantic_cache"}
 
         employee = None
-        if x_employee_id and hr.is_personal(question):
+        if x_employee_id and personal:
             employee = hr.get_employee(tenant_id, x_employee_id)
         chunks = retrieval.search(tenant_id, embedding)
         messages = build_messages(tenant_id, question, chunks, employee)
@@ -84,7 +85,8 @@ def ask(body: AskRequest,
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        cache.save(tenant_id, question, embedding, response)
+        if not personal:
+            cache.save(tenant_id, question, embedding, response)
 
         span.set_attribute("app.origin", "model")
         span.set_attribute("app.prompt", messages[1]["content"])
