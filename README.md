@@ -17,6 +17,10 @@ flowchart LR
     C -->|OTLP HTTP| J["Jaeger"]
 ```
 
+![Arquitetura do assistente](docs/diagrams/arquitetura.png)
+
+[Fonte Mermaid da arquitetura](docs/diagrams/arquitetura.mmd) · [Modelo de ameaças renderizado](docs/diagrams/ameacas.png).
+
 ## Como rodar
 
 Use Git, Docker com Compose v2 recente e Python 3.12 no host. A suíte usa a biblioteca padrão. O ambiente usa dados fictícios e dispensa conta paga. Reserve as portas 8000, 8090, 8091, 5432 e 16686. Execute tudo na raiz de um clone de teste.
@@ -153,6 +157,7 @@ O [workflow de qualidade](.github/workflows/qualidade.yml) executa os testes da 
 
 | Execução exigida | Situação |
 |---|---|
+| Gate integral no Linux | [29/29 aprovados, mais diagnóstico de desenvolvimento e reinício](docs/incidents/evidencias/INC-06/gate-integral.json). |
 | Aprovação na `main` | Pendente de integração e execução no fork. |
 | Reprovação com uma correção desfeita | [Execução da contraprova do cache exato](https://github.com/LucasBiason/desafio-arquitetura-era-ia-2/actions/runs/50895507490), que detectou o INC-01. |
 
