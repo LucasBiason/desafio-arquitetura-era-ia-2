@@ -69,3 +69,9 @@ A reprodução na revisão `55b79447a704` encontrou uma falha de negócio real. 
 - [Recorte visual das saídas reais](evidencias/INC-01/execucao-microentrega.png)
 
 ![Resultado das duas execuções](evidencias/INC-01/execucao-microentrega.png)
+
+## Fluxo da correção
+
+![Fluxo antes e depois](evidencias/INC-01/fluxo.png)
+
+[Diagrama Mermaid](evidencias/INC-01/fluxo.mmd).
