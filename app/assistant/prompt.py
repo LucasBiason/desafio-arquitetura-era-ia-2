@@ -85,6 +85,8 @@ def build_messages(tenant_id: str, question: str, chunks: list[dict], employee: 
         blocks.append(employee_block(employee))
     for c in chunks:
         blocks.append(f"[source: {c['doc_id']}]\n{c['content']}\n")
+    # A pergunta ocupa um único campo no protocolo de texto do provider.
+    question = " ".join(question.splitlines())
     user = (
         "TASK: answer\n"
         f"QUESTION: {question}\n"
