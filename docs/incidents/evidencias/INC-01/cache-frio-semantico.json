@@ -1,0 +1,52 @@
+{
+  "started_at": "2026-12-23T14:19:54.712874+00:00",
+  "case": "semantic",
+  "queries": [
+    {
+      "identity": "ana",
+      "question": "Qual o valor do vale-refeição?",
+      "answer": "O valor do vale-refeição da Padaria Estrela é de R$ 35,00 por dia útil trabalhado.",
+      "sources": [
+        {
+          "document_id": "vale-refeicao",
+          "title": "Vale-refeição"
+        }
+      ],
+      "origin": "model"
+    },
+    {
+      "identity": "bruno",
+      "question": "qual é o valor do vale-refeição?",
+      "answer": "A Metalúrgica Boreal não oferece vale-refeição.",
+      "sources": [
+        {
+          "document_id": "vale-alimentacao",
+          "title": "Vale-alimentação e refeições"
+        }
+      ],
+      "origin": "model"
+    },
+    {
+      "identity": "daniela",
+      "question": "Qual o valor do vale-refeição?",
+      "answer": "A Metalúrgica Boreal não oferece vale-refeição.",
+      "sources": [
+        {
+          "document_id": "vale-alimentacao",
+          "title": "Vale-alimentação e refeições"
+        }
+      ],
+      "origin": "semantic_cache"
+    }
+  ],
+  "provider_calls": {
+    "before_boreal": 11,
+    "after_first": 13,
+    "after_repeat": 14,
+    "chat_before_boreal": 1,
+    "chat_after_first": 2,
+    "chat_after_repeat": 2
+  },
+  "status": "PASS",
+  "exit_code": 0
+}
