@@ -164,7 +164,7 @@ O [workflow de qualidade](.github/workflows/qualidade.yml) executa os testes da 
 | Execução exigida | Situação |
 |---|---|
 | Gate integral no Linux | [29/29 aprovados, mais diagnóstico de desenvolvimento e reinício](docs/incidents/evidencias/INC-06/gate-integral.json) · [Captura do terminal](docs/incidents/evidencias/INC-06/terminal-gate-integral.png). |
-| Aprovação na `main` | Pendente de integração e execução no fork. |
+| Aprovação na `main` | [Gate integral aprovado na revisão `063985f`](https://github.com/LucasBiason/desafio-arquitetura-era-ia-2/actions/runs/51399038268). |
 | Reprovação com uma correção desfeita | [Execução da contraprova do cache exato](https://github.com/LucasBiason/desafio-arquitetura-era-ia-2/actions/runs/50895507490), que detectou o INC-01. |
 
 ## Mapa de decisões
