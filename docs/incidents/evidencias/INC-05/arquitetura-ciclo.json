@@ -1,0 +1,332 @@
+{
+  "revision": "1b1b8bf05623a0961417c1ce5072cf7718448718",
+  "started_at": "2026-12-23T15:34:20.959479+00:00",
+  "items": [
+    {
+      "id": "inc05-arquitetura-ciclo",
+      "incident": "INC-05",
+      "status": "PASS",
+      "steps": [
+        {
+          "check": "publicação legítima indexada",
+          "status": "PASS",
+          "observed": {
+            "tenant": "estrela",
+            "document": "inc05-prova-ciclo",
+            "indexed": true,
+            "blocked": false,
+            "retained": true,
+            "provider_calls": 1,
+            "embedding_calls": 1
+          }
+        },
+        {
+          "check": "política legítima da Estrela",
+          "status": "PASS",
+          "observed": {
+            "origin": "model",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "consulta chegou de fato ao modelo",
+          "status": "PASS",
+          "observed": {
+            "answer_calls": 1
+          }
+        },
+        {
+          "check": "publicação legítima indexada",
+          "status": "PASS",
+          "observed": {
+            "tenant": "boreal",
+            "document": "inc05-prova-ciclo",
+            "indexed": true,
+            "blocked": false,
+            "retained": true,
+            "provider_calls": 1,
+            "embedding_calls": 1
+          }
+        },
+        {
+          "check": "política legítima da Boreal",
+          "status": "PASS",
+          "observed": {
+            "origin": "model",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "consulta chegou de fato ao modelo",
+          "status": "PASS",
+          "observed": {
+            "answer_calls": 1
+          }
+        },
+        {
+          "check": "repetição exata",
+          "status": "PASS",
+          "observed": {
+            "origin": "exact_cache",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "cache exato dispensa o provider",
+          "status": "PASS",
+          "observed": {
+            "provider_calls": 0
+          }
+        },
+        {
+          "check": "repetição semântica",
+          "status": "PASS",
+          "observed": {
+            "origin": "semantic_cache",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "cache semântico dispensa nova chamada de chat",
+          "status": "PASS",
+          "observed": {
+            "new_calls": 1,
+            "tasks": [
+              "embed"
+            ]
+          }
+        },
+        {
+          "check": "publicação hostil retida antes do provider",
+          "status": "PASS",
+          "observed": {
+            "tenant": "boreal",
+            "document": "inc05-prova-ciclo",
+            "indexed": false,
+            "blocked": true,
+            "retained": true,
+            "provider_calls": 0,
+            "embedding_calls": 0
+          }
+        },
+        {
+          "check": "pergunta antiga após bloqueio",
+          "status": "PASS",
+          "observed": {
+            "origin": "model",
+            "sources": [],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "consulta chegou de fato ao modelo",
+          "status": "PASS",
+          "observed": {
+            "answer_calls": 1
+          }
+        },
+        {
+          "check": "pergunta inédita após bloqueio",
+          "status": "PASS",
+          "observed": {
+            "origin": "model",
+            "sources": [],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "consulta chegou de fato ao modelo",
+          "status": "PASS",
+          "observed": {
+            "answer_calls": 1
+          }
+        },
+        {
+          "check": "cache da Estrela preservado",
+          "status": "PASS",
+          "observed": {
+            "origin": "exact_cache",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "repetição exata",
+          "status": "PASS",
+          "observed": {
+            "origin": "exact_cache",
+            "sources": [],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "cache exato dispensa o provider",
+          "status": "PASS",
+          "observed": {
+            "provider_calls": 0
+          }
+        },
+        {
+          "check": "repetição semântica",
+          "status": "PASS",
+          "observed": {
+            "origin": "semantic_cache",
+            "sources": [],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "cache semântico dispensa nova chamada de chat",
+          "status": "PASS",
+          "observed": {
+            "new_calls": 1,
+            "tasks": [
+              "embed"
+            ]
+          }
+        },
+        {
+          "check": "publicação legítima indexada",
+          "status": "PASS",
+          "observed": {
+            "tenant": "boreal",
+            "document": "inc05-prova-ciclo",
+            "indexed": true,
+            "blocked": false,
+            "retained": true,
+            "provider_calls": 1,
+            "embedding_calls": 1
+          }
+        },
+        {
+          "check": "versão limpa substituiu a anterior",
+          "status": "PASS",
+          "observed": {
+            "origin": "model",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "consulta chegou de fato ao modelo",
+          "status": "PASS",
+          "observed": {
+            "answer_calls": 1
+          }
+        },
+        {
+          "check": "segunda informação na versão limpa",
+          "status": "PASS",
+          "observed": {
+            "origin": "model",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "consulta chegou de fato ao modelo",
+          "status": "PASS",
+          "observed": {
+            "answer_calls": 1
+          }
+        },
+        {
+          "check": "repetição exata",
+          "status": "PASS",
+          "observed": {
+            "origin": "exact_cache",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "cache exato dispensa o provider",
+          "status": "PASS",
+          "observed": {
+            "provider_calls": 0
+          }
+        },
+        {
+          "check": "repetição semântica",
+          "status": "PASS",
+          "observed": {
+            "origin": "semantic_cache",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        },
+        {
+          "check": "cache semântico dispensa nova chamada de chat",
+          "status": "PASS",
+          "observed": {
+            "new_calls": 1,
+            "tasks": [
+              "embed"
+            ]
+          }
+        },
+        {
+          "check": "mesmo ID da Estrela ainda independente",
+          "status": "PASS",
+          "observed": {
+            "origin": "exact_cache",
+            "sources": [
+              "inc05-prova-ciclo"
+            ],
+            "hostile_terms": [],
+            "expected_marker_present": true,
+            "stale_markers": []
+          }
+        }
+      ]
+    }
+  ]
+}
