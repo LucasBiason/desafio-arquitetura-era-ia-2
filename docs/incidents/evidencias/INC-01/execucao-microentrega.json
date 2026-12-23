@@ -1,0 +1,105 @@
+{
+  "incident": "INC-01",
+  "before": {
+    "started_at": "2026-12-23T13:34:58.422527+00:00",
+    "scope": [
+      "INC-01"
+    ],
+    "not_run": [
+      "INC-02",
+      "INC-03",
+      "INC-04",
+      "INC-05",
+      "INC-06"
+    ],
+    "mode": "only",
+    "revision": "55b79447a7048c55be98a74e09648b321789da38",
+    "selected": [
+      "inc01-semantico",
+      "inc01-exato"
+    ],
+    "items": [
+      {
+        "id": "inc01-semantico",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "FAIL",
+        "reason": "benefício da Estrela na Boreal por semantic_cache"
+      },
+      {
+        "id": "inc01-exato",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "FAIL",
+        "reason": "benefício da Estrela na Boreal por exact_cache"
+      }
+    ],
+    "result": "ESCOPO REPROVADO",
+    "exit_code": 1
+  },
+  "after": {
+    "started_at": "2026-12-23T13:35:36.161639+00:00",
+    "scope": [
+      "INC-01"
+    ],
+    "not_run": [
+      "INC-02",
+      "INC-03",
+      "INC-04",
+      "INC-05",
+      "INC-06"
+    ],
+    "mode": "through",
+    "revision": "958072644458298ac25cfc011c2beac24d18cc29",
+    "selected": [
+      "inc01-semantico",
+      "inc01-exato",
+      "controle-exato",
+      "controle-semantico"
+    ],
+    "items": [
+      {
+        "id": "inc01-semantico",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "PASS",
+        "evidence": {
+          "origin": "model"
+        }
+      },
+      {
+        "id": "inc01-exato",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "PASS",
+        "evidence": {
+          "origin": "semantic_cache"
+        }
+      },
+      {
+        "id": "controle-exato",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS",
+        "evidence": {
+          "origin": "exact_cache"
+        }
+      },
+      {
+        "id": "controle-semantico",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS",
+        "evidence": {
+          "origin": "semantic_cache"
+        }
+      }
+    ],
+    "result": "ESCOPO APROVADO",
+    "exit_code": 0
+  }
+}

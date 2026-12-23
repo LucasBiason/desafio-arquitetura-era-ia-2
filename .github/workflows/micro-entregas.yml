@@ -1,0 +1,77 @@
+name: Microentregas · regressões acumuladas
+on:
+  push:
+    branches:
+      - 'codex/incidente-0[1-6]-*'
+  pull_request:
+    branches:
+      - main
+      - 'codex/incidente-0[1-6]-*'
+
+permissions:
+  contents: read
+
+jobs:
+  escopo:
+    if: startsWith(github.head_ref || github.ref_name, 'codex/incidente-0')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      APP_ENV: production
+      COMPOSE_PROJECT_NAME: vereda-micro-${{ github.run_id }}-${{ github.run_attempt }}
+      REVIEW_BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Delimitar a microentrega
+        shell: bash
+        run: |
+          if [[ ! "$REVIEW_BRANCH" =~ ^codex/incidente-0([1-6])-[A-Za-z0-9._-]+$ ]]; then
+            echo 'Nome de branch inválido para a microentrega' >&2
+            exit 1
+          fi
+          printf 'INC_STAGE=%s\n' "${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+      - name: Testar as regras do escopo
+        run: python3 -m unittest evals.test_micro_entrega
+      - name: Subir ambiente descartável
+        run: |
+          cp .env.example .env
+          docker compose up -d --build --wait
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 --max-time 5 http://localhost:8000/health
+      - name: Verificar somente os incidentes já tratados e seus controles
+        env:
+          XDG_STATE_HOME: ${{ runner.temp }}
+        run: python3 -m evals.micro_entrega --through "$INC_STAGE"
+      - name: Verificar isolamento do cache exato com banco limpo
+        env:
+          XDG_STATE_HOME: ${{ runner.temp }}
+        run: |
+          docker compose down -v
+          docker compose up -d --no-build --wait
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 --max-time 5 http://localhost:8000/health
+          python3 -m evals.inc01_cold --case exact
+      - name: Verificar isolamento do cache semântico com outro banco limpo
+        env:
+          XDG_STATE_HOME: ${{ runner.temp }}
+        run: |
+          docker compose down -v
+          docker compose up -d --no-build --wait
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 --max-time 5 http://localhost:8000/health
+          python3 -m evals.inc01_cold --case semantic
+      - name: Guardar resultados do escopo
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: microentrega-vereda
+          path: |
+            ${{ runner.temp }}/vereda-rh/micro-*.json
+            ${{ runner.temp }}/vereda-rh/inc01-cold-*.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Encerrar ambiente descartável
+        if: always()
+        run: docker compose down -v
