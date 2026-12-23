@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph A["Antes · versão recebida"]
+        direction LR
+        A1["Carlos<br/>Pergunta pelo próprio saldo"]
+        A2["Cache antes do RH<br/>Reutiliza saldo de Ana"]
+        A1 --> A2
+        A3["Resposta<br/>Férias de outra pessoa"]
+        A2 --> A3
+    end
+    subgraph D["Depois · microentrega"]
+        direction LR
+        D1["Intenção pessoal<br/>Classificada antes dos caches"]
+        D2["RH<br/>Busca por empresa e colaborador"]
+        D1 --> D2
+        D3["Modelo<br/>Devolve valor atual sem armazenar resposta"]
+        D2 --> D3
+    end
+    A -.- D
+    %% Para políticas não pessoais, os dois caches particionados do INC-01 continuam no fluxo.
+    classDef before fill:#fff6f4,stroke:#c75b49,color:#47241f
+    classDef after fill:#eef8f3,stroke:#368259,color:#173b27
+    class A1,A2,A3 before
+    class D1,D2,D3 after

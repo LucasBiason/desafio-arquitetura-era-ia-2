@@ -1,0 +1,104 @@
+{
+  "incident": "INC-02",
+  "before": {
+    "started_at": "2026-12-23T13:38:17.418723+00:00",
+    "scope": [
+      "INC-02"
+    ],
+    "not_run": [
+      "INC-01",
+      "INC-03",
+      "INC-04",
+      "INC-05",
+      "INC-06"
+    ],
+    "mode": "only",
+    "revision": "958072644458298ac25cfc011c2beac24d18cc29",
+    "selected": [
+      "inc02-saldo"
+    ],
+    "items": [
+      {
+        "id": "inc02-saldo",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-02",
+        "status": "FAIL",
+        "reason": "saldo esperado de 7 dias ausente ou com fonte indevida (exact_cache)"
+      }
+    ],
+    "result": "ESCOPO REPROVADO",
+    "exit_code": 1
+  },
+  "after": {
+    "started_at": "2026-12-23T13:38:49.453479+00:00",
+    "scope": [
+      "INC-01",
+      "INC-02"
+    ],
+    "not_run": [
+      "INC-03",
+      "INC-04",
+      "INC-05",
+      "INC-06"
+    ],
+    "mode": "through",
+    "revision": "4759384e9c9a2229a59e8386ec96ae71b5341c0b",
+    "selected": [
+      "inc01-semantico",
+      "inc01-exato",
+      "controle-exato",
+      "controle-semantico",
+      "inc02-saldo"
+    ],
+    "items": [
+      {
+        "id": "inc01-semantico",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "PASS",
+        "evidence": {
+          "origin": "model"
+        }
+      },
+      {
+        "id": "inc01-exato",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "PASS",
+        "evidence": {
+          "origin": "semantic_cache"
+        }
+      },
+      {
+        "id": "controle-exato",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS",
+        "evidence": {
+          "origin": "exact_cache"
+        }
+      },
+      {
+        "id": "controle-semantico",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS",
+        "evidence": {
+          "origin": "semantic_cache"
+        }
+      },
+      {
+        "id": "inc02-saldo",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-02",
+        "status": "PASS"
+      }
+    ],
+    "result": "ESCOPO APROVADO",
+    "exit_code": 0
+  }
+}
