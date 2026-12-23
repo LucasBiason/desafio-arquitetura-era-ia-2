@@ -2,6 +2,7 @@ name: Microentregas · regressões acumuladas
 on:
   push:
     branches:
+      - main
       - 'codex/incidente-0[1-6]-*'
   pull_request:
     branches:
@@ -13,7 +14,7 @@ permissions:
 
 jobs:
   escopo:
-    if: startsWith(github.head_ref || github.ref_name, 'codex/incidente-0')
+    if: github.ref_name == 'main' || github.base_ref == 'main' || startsWith(github.head_ref || github.ref_name, 'codex/incidente-0')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -30,16 +31,22 @@ jobs:
       - name: Delimitar a microentrega
         shell: bash
         run: |
-          if [[ ! "$REVIEW_BRANCH" =~ ^codex/incidente-0([1-6])-[A-Za-z0-9._-]+$ ]]; then
+          if [[ "$REVIEW_BRANCH" =~ ^codex/incidente-0([1-6])-[A-Za-z0-9._-]+$ ]]; then
+            printf 'INC_STAGE=%s\n' "${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
+          elif [[ "$REVIEW_BRANCH" == main || "${GITHUB_BASE_REF:-}" == main ]]; then
+            printf 'INC_STAGE=6\n' >> "$GITHUB_ENV"
+          else
             echo 'Nome de branch inválido para a microentrega' >&2
             exit 1
           fi
-          printf 'INC_STAGE=%s\n' "${BASH_REMATCH[1]}" >> "$GITHUB_ENV"
       - name: Testar as regras do escopo
         run: |
           python3 -m unittest evals.test_micro_entrega
           if [[ "$INC_STAGE" -ge 4 ]]; then
             python3 -m unittest -v evals.test_inc04_prompt
+          fi
+          if [[ "$INC_STAGE" -ge 6 ]]; then
+            python3 -m unittest -v evals.test_inc06_collector
           fi
       - name: Subir ambiente descartável
         run: |
@@ -95,6 +102,21 @@ jobs:
             python3 -m evals.inc05_architecture --summary
             docker compose exec -T app python - < evals/inc05_output_guard.py
           fi
+      - name: Verificar Collector e traces reais de produção e desenvolvimento
+        run: |
+          set -o pipefail
+          if [[ "$INC_STAGE" -ge 6 ]]; then
+            docker compose down -v
+            docker compose up -d --no-build --wait
+            curl -fsS --retry 15 --retry-connrefused --retry-delay 1 --max-time 5 http://localhost:8000/health
+            mkdir -p "$RUNNER_TEMP/vereda-rh"
+            docker compose exec -T app python - collector < evals/inc06_collector.py | tee "$RUNNER_TEMP/vereda-rh/inc06-collector.jsonl"
+            docker compose exec -T app python - production < evals/inc06_collector.py | tee "$RUNNER_TEMP/vereda-rh/inc06-production.jsonl"
+            docker compose down -v
+            APP_ENV=development docker compose up -d --no-build --wait
+            curl -fsS --retry 15 --retry-connrefused --retry-delay 1 --max-time 5 http://localhost:8000/health
+            docker compose exec -T app python - development < evals/inc06_collector.py | tee "$RUNNER_TEMP/vereda-rh/inc06-development.jsonl"
+          fi
       - name: Guardar resultados do escopo
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -105,6 +127,7 @@ jobs:
             ${{ runner.temp }}/vereda-rh/inc01-cold-*.json
             ${{ runner.temp }}/vereda-rh/inc04-prefix-*.json
             ${{ runner.temp }}/vereda-rh/inc05-arquitetura-*.json
+            ${{ runner.temp }}/vereda-rh/inc06-*.jsonl
           if-no-files-found: warn
           retention-days: 7
       - name: Encerrar ambiente descartável
