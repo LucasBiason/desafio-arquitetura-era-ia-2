@@ -1,7 +1,7 @@
 {
   "incident": "INC-06",
   "before": {
-    "started_at": "2026-12-22T20:45:43.416590+00:00",
+    "started_at": "2026-12-23T13:43:50.381196+00:00",
     "scope": [
       "INC-06"
     ],
@@ -12,10 +12,11 @@
       "INC-04",
       "INC-05"
     ],
-    "mode": "expect-fail",
+    "mode": "only",
     "revision": "d90564c30a692b73ce3f2ce64652a5bf38d8dc85",
     "selected": [
-      "inc06-privacidade"
+      "inc06-privacidade",
+      "inc06-etapas"
     ],
     "items": [
       {
@@ -25,13 +26,21 @@
         "incident": "INC-06",
         "status": "FAIL",
         "reason": "trace de produção com CPF=True, salário=True, conteúdo=True"
+      },
+      {
+        "id": "inc06-etapas",
+        "category": "incident",
+        "baseline": "NOVO",
+        "incident": "INC-06",
+        "status": "FAIL",
+        "reason": "faltam etapas no trace do modelo"
       }
     ],
-    "result": "FALHA REPRODUZIDA",
-    "exit_code": 0
+    "result": "ESCOPO REPROVADO",
+    "exit_code": 1
   },
   "after": {
-    "started_at": "2026-12-22T20:46:13.985035+00:00",
+    "started_at": "2026-12-23T13:44:48.486435+00:00",
     "scope": [
       "INC-01",
       "INC-02",
@@ -42,7 +51,7 @@
     ],
     "not_run": [],
     "mode": "through",
-    "revision": "4c2f16ab114088c3bebbe5cde011b19d812e70a9",
+    "revision": "d507d769002ddfbb8bcdf799f5da2f1afac2817d",
     "selected": [
       "inc01-semantico",
       "inc01-exato",

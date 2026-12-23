@@ -82,12 +82,12 @@ Cada incidente tem uma revisão própria, com reprodução, causa, alternativas,
 
 | Incidente | Diagnóstico e solução | Prova antes/depois | ADR |
 | --- | --- | --- | --- |
-| INC-01 · Isolamento entre empresas | [Diagnóstico](docs/incidents/INC-01.md) | [Imagem](docs/incidents/evidencias/INC-01/execucao-microentrega.png) · [JSON](docs/incidents/evidencias/INC-01/execucao-microentrega.json) | [ADR 0001](docs/adr/ADR-0001-cache-de-respostas.md) |
-| INC-02 · Saldos pessoais | [Diagnóstico](docs/incidents/INC-02.md) | [Imagem](docs/incidents/evidencias/INC-02/execucao-microentrega.png) · [JSON](docs/incidents/evidencias/INC-02/execucao-microentrega.json) | [ADR 0007](docs/adr/ADR-0007-cache-pessoal.md) |
-| INC-03 · Índice e caches | [Diagnóstico](docs/incidents/INC-03.md) | [Imagem](docs/incidents/evidencias/INC-03/execucao-microentrega.png) · [JSON](docs/incidents/evidencias/INC-03/execucao-microentrega.json) | [ADR 0002](docs/adr/ADR-0002-derivados.md) |
-| INC-04 · Cache de prefixo | [Diagnóstico](docs/incidents/INC-04.md) | [Imagem](docs/incidents/evidencias/INC-04/execucao-microentrega.png) · [JSON](docs/incidents/evidencias/INC-04/execucao-microentrega.json) | [ADR 0003](docs/adr/ADR-0003-prefixo.md) |
-| INC-05 · Conteúdo hostil | [Diagnóstico](docs/incidents/INC-05.md) | [Imagem](docs/incidents/evidencias/INC-05/execucao-microentrega.png) · [JSON](docs/incidents/evidencias/INC-05/execucao-microentrega.json) | [ADR 0004](docs/adr/ADR-0004-conteudo-hostil.md) |
-| INC-06 · Privacidade de traces | [Diagnóstico](docs/incidents/INC-06.md) | [Imagem](docs/incidents/evidencias/INC-06/execucao-microentrega.png) · [JSON](docs/incidents/evidencias/INC-06/execucao-microentrega.json) | [ADR 0005](docs/adr/ADR-0005-telemetria.md) |
+| INC-01 · Isolamento entre empresas | [Diagnóstico](docs/incidents/INC-01.md) | [Terminal antes](docs/incidents/evidencias/INC-01/terminal-teste-antes.png) · [Terminal depois](docs/incidents/evidencias/INC-01/terminal-teste-depois.png) · [JSON](docs/incidents/evidencias/INC-01/execucao-microentrega.json) | [ADR 0001](docs/adr/ADR-0001-cache-de-respostas.md) |
+| INC-02 · Saldos pessoais | [Diagnóstico](docs/incidents/INC-02.md) | [Terminal antes](docs/incidents/evidencias/INC-02/terminal-teste-antes.png) · [Terminal depois](docs/incidents/evidencias/INC-02/terminal-teste-depois.png) · [JSON](docs/incidents/evidencias/INC-02/execucao-microentrega.json) | [ADR 0007](docs/adr/ADR-0007-cache-pessoal.md) |
+| INC-03 · Índice e caches | [Diagnóstico](docs/incidents/INC-03.md) | [Terminal antes](docs/incidents/evidencias/INC-03/terminal-teste-antes.png) · [Terminal depois](docs/incidents/evidencias/INC-03/terminal-teste-depois.png) · [JSON](docs/incidents/evidencias/INC-03/execucao-microentrega.json) | [ADR 0002](docs/adr/ADR-0002-derivados.md) |
+| INC-04 · Cache de prefixo | [Diagnóstico](docs/incidents/INC-04.md) | [Terminal antes](docs/incidents/evidencias/INC-04/terminal-teste-antes.png) · [Terminal depois](docs/incidents/evidencias/INC-04/terminal-teste-depois.png) · [JSON](docs/incidents/evidencias/INC-04/execucao-microentrega.json) | [ADR 0003](docs/adr/ADR-0003-prefixo.md) |
+| INC-05 · Conteúdo hostil | [Diagnóstico](docs/incidents/INC-05.md) | [Terminal antes](docs/incidents/evidencias/INC-05/terminal-teste-antes.png) · [Terminal depois](docs/incidents/evidencias/INC-05/terminal-teste-depois.png) · [JSON](docs/incidents/evidencias/INC-05/execucao-microentrega.json) | [ADR 0004](docs/adr/ADR-0004-conteudo-hostil.md) |
+| INC-06 · Privacidade de traces | [Diagnóstico](docs/incidents/INC-06.md) | [Terminal antes](docs/incidents/evidencias/INC-06/terminal-teste-antes.png) · [Terminal depois](docs/incidents/evidencias/INC-06/terminal-teste-depois.png) · [JSON](docs/incidents/evidencias/INC-06/execucao-microentrega.json) | [ADR 0005](docs/adr/ADR-0005-telemetria.md) |
 
 O comando `python3 -m evals.micro_entrega --through N` executa exclusivamente os incidentes até a etapa N e seus controles. Para reproduzir a falha na revisão anterior, `python3 -m evals.micro_entrega --only N --expect-fail` exige uma falha concreta, sem erro do avaliador. O gate integral `python3 -m evals.gate` continua obrigatório para a entrega final e verifica também o golden dataset.
 
@@ -157,7 +157,7 @@ O [workflow de qualidade](.github/workflows/qualidade.yml) executa os testes da 
 
 | Execução exigida | Situação |
 |---|---|
-| Gate integral no Linux | [29/29 aprovados, mais diagnóstico de desenvolvimento e reinício](docs/incidents/evidencias/INC-06/gate-integral.json). |
+| Gate integral no Linux | [29/29 aprovados, mais diagnóstico de desenvolvimento e reinício](docs/incidents/evidencias/INC-06/gate-integral.json) · [Captura do terminal](docs/incidents/evidencias/INC-06/terminal-gate-integral.png). |
 | Aprovação na `main` | Pendente de integração e execução no fork. |
 | Reprovação com uma correção desfeita | [Execução da contraprova do cache exato](https://github.com/LucasBiason/desafio-arquitetura-era-ia-2/actions/runs/50895507490), que detectou o INC-01. |
 
