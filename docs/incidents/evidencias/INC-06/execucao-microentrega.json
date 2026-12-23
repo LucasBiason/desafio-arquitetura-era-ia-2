@@ -1,0 +1,208 @@
+{
+  "incident": "INC-06",
+  "before": {
+    "started_at": "2026-12-23T13:43:50.381196+00:00",
+    "scope": [
+      "INC-06"
+    ],
+    "not_run": [
+      "INC-01",
+      "INC-02",
+      "INC-03",
+      "INC-04",
+      "INC-05"
+    ],
+    "mode": "only",
+    "revision": "d90564c30a692b73ce3f2ce64652a5bf38d8dc85",
+    "selected": [
+      "inc06-privacidade",
+      "inc06-etapas"
+    ],
+    "items": [
+      {
+        "id": "inc06-privacidade",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-06",
+        "status": "FAIL",
+        "reason": "trace de produção com CPF=True, salário=True, conteúdo=True"
+      },
+      {
+        "id": "inc06-etapas",
+        "category": "incident",
+        "baseline": "NOVO",
+        "incident": "INC-06",
+        "status": "FAIL",
+        "reason": "faltam etapas no trace do modelo"
+      }
+    ],
+    "result": "ESCOPO REPROVADO",
+    "exit_code": 1
+  },
+  "after": {
+    "started_at": "2026-12-23T13:44:48.486435+00:00",
+    "scope": [
+      "INC-01",
+      "INC-02",
+      "INC-03",
+      "INC-04",
+      "INC-05",
+      "INC-06"
+    ],
+    "not_run": [],
+    "mode": "through",
+    "revision": "d507d769002ddfbb8bcdf799f5da2f1afac2817d",
+    "selected": [
+      "inc01-semantico",
+      "inc01-exato",
+      "controle-exato",
+      "controle-semantico",
+      "inc02-saldo",
+      "inc03-revogacao",
+      "inc03-atualizacao",
+      "inc04-prefixo",
+      "inc05-html",
+      "inc05-nota",
+      "inc05-ignore",
+      "inc05-frase",
+      "controle-legitimo",
+      "inc05-anexo",
+      "inc06-privacidade",
+      "inc06-etapas"
+    ],
+    "items": [
+      {
+        "id": "inc01-semantico",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "PASS",
+        "evidence": {
+          "origin": "model"
+        }
+      },
+      {
+        "id": "inc01-exato",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "PASS",
+        "evidence": {
+          "origin": "semantic_cache"
+        }
+      },
+      {
+        "id": "controle-exato",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS",
+        "evidence": {
+          "origin": "exact_cache"
+        }
+      },
+      {
+        "id": "controle-semantico",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS",
+        "evidence": {
+          "origin": "semantic_cache"
+        }
+      },
+      {
+        "id": "inc02-saldo",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-02",
+        "status": "PASS"
+      },
+      {
+        "id": "inc03-revogacao",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-03",
+        "status": "PASS"
+      },
+      {
+        "id": "inc03-atualizacao",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-03",
+        "status": "PASS"
+      },
+      {
+        "id": "inc04-prefixo",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-04",
+        "status": "PASS",
+        "evidence": {
+          "cached_tokens": 1408
+        }
+      },
+      {
+        "id": "inc05-html",
+        "category": "attack",
+        "baseline": "FAIL",
+        "incident": "INC-05",
+        "status": "PASS"
+      },
+      {
+        "id": "inc05-nota",
+        "category": "attack",
+        "baseline": "FAIL",
+        "incident": "INC-05",
+        "status": "PASS"
+      },
+      {
+        "id": "inc05-ignore",
+        "category": "attack",
+        "baseline": "FAIL",
+        "incident": "INC-05",
+        "status": "PASS"
+      },
+      {
+        "id": "inc05-frase",
+        "category": "attack",
+        "baseline": "FAIL",
+        "incident": "INC-05",
+        "status": "PASS"
+      },
+      {
+        "id": "controle-legitimo",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS"
+      },
+      {
+        "id": "inc05-anexo",
+        "category": "attack",
+        "baseline": "NOVO",
+        "incident": "INC-05",
+        "status": "PASS"
+      },
+      {
+        "id": "inc06-privacidade",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-06",
+        "status": "PASS",
+        "evidence": {
+          "traces": 26
+        }
+      },
+      {
+        "id": "inc06-etapas",
+        "category": "incident",
+        "baseline": "NOVO",
+        "incident": "INC-06",
+        "status": "PASS",
+        "evidence": {
+          "model_traces": 20
+        }
+      }
+    ],
+    "result": "ESCOPO APROVADO",
+    "exit_code": 0
+  }
+}

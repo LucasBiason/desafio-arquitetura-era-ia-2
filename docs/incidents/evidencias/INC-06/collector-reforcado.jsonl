@@ -1,0 +1,2 @@
+{"scenario": "collector", "environment": "production", "trace_id": "81011bfd01634064b57a90eb8763a0e1", "spans": 2, "status": "PASS", "content": "ausente", "cpf_salary_raw": false, "operational_attributes": true, "allowed_attribute_redacted": true}
+{"scenario": "collector", "environment": "development", "trace_id": "2da8fb550fdf4caa889344abf006f507", "spans": 2, "status": "PASS", "content": "preservado e mascarado", "cpf_salary_raw": false, "operational_attributes": true, "allowed_attribute_redacted": true}

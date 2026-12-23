@@ -1,0 +1,17 @@
+flowchart TD
+    D["Documento do RH"] --> I{"Título e corpo seguros?"}
+    I -->|Suspeitos| X["RH vê a retenção<br/>Sem trechos no índice"]
+    I -->|Aprovados| K[("Trechos da empresa")]
+    Q["Pergunta pela borda"] --> P{"Consulta pessoal?"}
+    P -->|Sim| H["RH da empresa<br/>Cadastro do colaborador"]
+    P -->|Não| C{"Acerto no cache<br/>da empresa?"}
+    C -->|Sim| A["Responder ao colaborador"]
+    C -->|Não| R["Recuperar trechos"]
+    H --> R
+    K --> R
+    R --> M["Modelo recebe o contexto"]
+    M --> V{"Saída válida e segura?"}
+    V -->|Sim| F["Restringir fontes<br/>aos trechos recuperados"]
+    V -->|Não| B["Orientação neutra<br/>sem fontes"]
+    F --> A
+    B --> A

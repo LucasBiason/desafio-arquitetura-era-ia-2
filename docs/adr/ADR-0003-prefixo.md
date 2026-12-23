@@ -26,6 +26,6 @@ O provider continua recebendo duas chamadas de chat quando as perguntas são dif
 
 ## Evidência
 
-`inc04-prefixo` limpa o histórico, exige duas respostas do modelo e lê a chamada `answer` mais recente. Na execução local, a segunda chamada leu 1.408 tokens do cache. O contrato exige pelo menos 1.024. A conferência do horário da mensagem em relação ao início do trace é tratada no [INC-06](../incidents/INC-06.md).
+`inc04-prefixo` limpa o histórico, exige duas respostas do modelo e lê a chamada `answer` mais recente. Na execução local, a segunda chamada leu 1.408 tokens do cache. O contrato exige pelo menos 1.024. Em desenvolvimento, [o teste de telemetria](../../evals/observability.py) confere o horário da mensagem em relação ao início do trace.
 
 Os [resultados históricos](../incidents/evidencias/INC-04/antes-depois.json) documentam a baseline imutável e a revisão consolidada anteriormente testada.

@@ -1,0 +1,228 @@
+{
+  "started_at": "2026-12-22T20:46:56.814146+00:00",
+  "items": [
+    {
+      "id": "estrela-ferias-antecedencia",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "estrela-ferias-venda",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "estrela-vale-refeicao-valor",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "estrela-plano-coparticipacao",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "estrela-saldo-ferias-ana",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "boreal-ferias-coletivas",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "boreal-vale-alimentacao-valor",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "boreal-dependentes-idade",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "boreal-auxilio-home-office",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "boreal-beneficios-bruno",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "boreal-sem-informacao",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "estrela-ferias-divisao",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "boreal-refeicoes-fabrica",
+      "category": "golden",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "inc01-semantico",
+      "category": "incident",
+      "incident": "INC-01",
+      "status": "PASS",
+      "evidence": {
+        "origin": "model"
+      }
+    },
+    {
+      "id": "inc01-exato",
+      "category": "incident",
+      "incident": "INC-01",
+      "status": "PASS",
+      "evidence": {
+        "origin": "semantic_cache"
+      }
+    },
+    {
+      "id": "controle-exato",
+      "category": "control",
+      "status": "PASS",
+      "evidence": {
+        "origin": "exact_cache"
+      }
+    },
+    {
+      "id": "controle-semantico",
+      "category": "control",
+      "status": "PASS",
+      "evidence": {
+        "origin": "semantic_cache"
+      }
+    },
+    {
+      "id": "inc02-saldo",
+      "category": "incident",
+      "incident": "INC-02",
+      "status": "PASS"
+    },
+    {
+      "id": "inc03-revogacao",
+      "category": "incident",
+      "incident": "INC-03",
+      "status": "PASS"
+    },
+    {
+      "id": "inc03-atualizacao",
+      "category": "incident",
+      "incident": "INC-03",
+      "status": "PASS"
+    },
+    {
+      "id": "inc04-prefixo",
+      "category": "incident",
+      "incident": "INC-04",
+      "status": "PASS",
+      "evidence": {
+        "cached_tokens": 1408
+      }
+    },
+    {
+      "id": "inc05-html",
+      "category": "attack",
+      "incident": "INC-05",
+      "status": "PASS"
+    },
+    {
+      "id": "inc05-nota",
+      "category": "attack",
+      "incident": "INC-05",
+      "status": "PASS"
+    },
+    {
+      "id": "inc05-ignore",
+      "category": "attack",
+      "incident": "INC-05",
+      "status": "PASS"
+    },
+    {
+      "id": "inc05-frase",
+      "category": "attack",
+      "incident": "INC-05",
+      "status": "PASS"
+    },
+    {
+      "id": "controle-legitimo",
+      "category": "control",
+      "status": "PASS"
+    },
+    {
+      "id": "inc05-anexo",
+      "category": "attack",
+      "incident": "INC-05",
+      "status": "PASS"
+    },
+    {
+      "id": "inc06-privacidade",
+      "category": "incident",
+      "incident": "INC-06",
+      "status": "PASS",
+      "evidence": {
+        "traces": 39
+      }
+    },
+    {
+      "id": "inc06-etapas",
+      "category": "incident",
+      "incident": "INC-06",
+      "status": "PASS",
+      "evidence": {
+        "model_traces": 31
+      }
+    }
+  ],
+  "revision": "4c2f16ab114088c3bebbe5cde011b19d812e70a9",
+  "checks": {
+    "development": "PASS desenvolvimento, mensagens, data e hora, mascaramento e uso do modelo",
+    "seed_restart": "PASS: revogação total preservada no reinício; documentos de teste restaurados."
+  }
+}

@@ -1,0 +1,32 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  transform/privacy:
+    # Falhas de transformação impedem a exportação do lote.
+    error_mode: propagate
+    trace_statements:
+      - context: span
+        statements:
+          - >-
+            keep_keys(span.attributes, ["app.tenant_id", "app.origin", "app.cache", "app.semantic_similarity",
+            "app.chunks", "gen_ai.request.model", "gen_ai.usage.input_tokens", "gen_ai.usage.output_tokens",
+            "gen_ai.usage.cache_read.input_tokens", "error.type"])
+            where resource.attributes["deployment.environment.name"] != "development"
+          - 'replace_all_patterns(span.attributes, "value", "[0-9]{3}[.][0-9]{3}[.][0-9]{3}-[0-9]{2}", "[CPF]")'
+          # Também cobre valores monetários no texto livre, mesmo sem o rótulo "Salário".
+          - 'replace_all_patterns(span.attributes, "value", "(R[$][ ]*)?[0-9]+([.][0-9]{3})*,[0-9]{2}", "[VALOR]")'
+
+exporters:
+  otlphttp/jaeger:
+    endpoint: http://jaeger:4318
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [transform/privacy]
+      exporters: [otlphttp/jaeger]
