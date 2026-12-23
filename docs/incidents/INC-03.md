@@ -63,7 +63,7 @@ No ensaio de 22/12, a revogação reduziu documento de 1 para 0, trechos de 2 pa
 
 ## Verificação da microentrega
 
-Os casos aparecem em [`evals/cases.py`](../../evals/cases.py) e no catálogo de [`evals/suite.py`](../../evals/suite.py). A reprodução deve falhar na versão que ainda contém a causa deste incidente; a correção deve aprovar os casos correspondentes e preservar as regressões já aprovadas. Execute em ambiente descartável e com a base no estado inicial. A prova visual histórica complementa a execução própria da microentrega.
+Os casos aparecem em [`evals/cases.py`](../../evals/cases.py) e no catálogo de [`evals/suite.py`](../../evals/suite.py). A reprodução deve falhar na versão que ainda contém a causa deste incidente; a correção deve aprovar os casos correspondentes e preservar as regressões já aprovadas. Execute em ambiente descartável e com a base no estado inicial. Os registros históricos complementam a execução própria da microentrega.
 
 O ensaio de 22/12 comprova a operação sequencial, inclusive a preservação do outro tenant. O ADR registra a possibilidade residual de resposta concorrente iniciada antes da alteração.
 
@@ -82,13 +82,38 @@ O cliente remove o auxílio academia, consulta novamente e atualiza o auxílio h
 
 ### Teste automatizado
 
-O comando `python3 -m evals.micro_entrega --only 3` na revisão predecessora registrou 2 falha(s) de negócio e encerrou com código 1. Após a correção, `python3 -m evals.micro_entrega --through 3` aprovou os 7 casos acumulados e encerrou com código 0.
+O comando `python3 -m evals.micro_entrega --only 3` na revisão predecessora registrou duas falhas de negócio e encerrou com código 1. Após a correção, `python3 -m evals.micro_entrega --through 3` aprovou os 7 casos acumulados e encerrou com código 0.
 
 ![Terminal com teste automatizado reprovado](evidencias/INC-03/terminal-teste-antes.png)
 
 ![Terminal com teste automatizado aprovado](evidencias/INC-03/terminal-teste-depois.png)
 
 As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio. [Resultados brutos da execução em JSON](evidencias/INC-03/execucao-microentrega.json).
+
+## Conferência direta do PostgreSQL e persistência
+
+Em 23/12, repetimos a revogação e a atualização em dois bancos descartáveis. A inspeção do PostgreSQL foi somente leitura, imediatamente após cada alteração pela API, antes de novas consultas ao assistente. Na predecessora `cc3e786e0d28`, a revogação da Estrela eliminou o documento, mas manteve dois trechos e um registro em cada cache de respostas. Na corrigida `4c693efb0f2e`, a mesma operação eliminou os trechos e ambos os caches da Estrela. A Boreal conservou seus dois trechos e um registro em cada cache.
+
+| Inspeção logo após a revogação da Estrela | Predecessora | Corrigida |
+| --- | ---: | ---: |
+| Documento revogado | 0 | 0 |
+| Trechos do documento revogado | 2 | 0 |
+| Registros de cache exato da Estrela | 1 | 0 |
+| Registros de cache semântico da Estrela | 1 | 0 |
+| Registros de cache exato da Boreal | 1 | 1 |
+| Registros de cache semântico da Boreal | 1 | 1 |
+
+Na segunda operação, ambas as revisões reindexaram o documento da Boreal, mas somente a corrigida invalidou os dois caches da empresa. A pergunta literal e a inédita devolveram R$ 200,00 após a correção.
+
+![Terminal com inspeção do PostgreSQL antes da correção](evidencias/INC-03/terminal-banco-antes.png)
+
+![Terminal com inspeção do PostgreSQL depois da correção](evidencias/INC-03/terminal-banco-depois.png)
+
+### Revogação total seguida de reinício
+
+O ensaio `python3 -m evals.seed_restart --isolated` remove os documentos das duas empresas pela API, recria a aplicação e a borda mantendo o volume do banco, e verifica que as bases continuam vazias e sem respostas baseadas nos documentos revogados. Ao finalizar, restaura a seed de teste. A execução de 23/12 na revisão `95ae4352be11` passou com código de saída 0. O teste integra o [workflow de regressão](../../.github/workflows/micro-entregas.yml) a partir da microentrega INC-03.
+
+![Terminal com teste de revogação total e reinício](evidencias/INC-03/terminal-seed-restart.png)
 
 ## Fluxo da correção
 
