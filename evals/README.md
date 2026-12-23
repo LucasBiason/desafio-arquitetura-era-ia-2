@@ -34,3 +34,20 @@ A saída distingue `PASS`, `FAIL` (condição falsa) e `ERROR` (avaliação inco
 ## Revisão das microentregas
 
 Em um ambiente descartável recém-subido, `python3 -m evals.micro_entrega --through N` avalia os incidentes tratados até N e seus controles. `--only N --expect-fail` reproduz a falha na revisão predecessora: retorna 0 somente com falha de negócio observada e nenhum erro do avaliador. O relatório explicita o escopo; `python3 -m evals.gate` continua sendo o gate integral obrigatório.
+
+## Verificações reforçadas
+
+Cada cenário HTTP parte de um ambiente descartável recém-criado. Recrie o volume entre cenários independentes. A automação reproduz essa sequência em cada etapa aplicável.
+
+| Cenário | Comando |
+| --- | --- |
+| Cache exato frio | `python3 -m evals.inc01_cold --case exact` |
+| Cache semântico frio | `python3 -m evals.inc01_cold --case semantic` |
+| Revogação total e reinício | `python3 -m evals.seed_restart --isolated` |
+| Relógio e estabilidade do prefixo | `python3 -m unittest -v evals.test_inc04_prompt` |
+| Custo do prefixo | `python3 -m evals.inc04_prefix` |
+| Ciclo de documento hostil | `python3 -m evals.inc05_architecture --summary` |
+| Proteção da saída | `docker compose exec -T app python - < evals/inc05_output_guard.py` |
+| Teste independente do Collector | `docker compose exec -T app python - collector < evals/inc06_collector.py` |
+| Trace da aplicação em produção | `docker compose exec -T app python - production < evals/inc06_collector.py` |
+| Trace da aplicação em desenvolvimento | `docker compose exec -T app python - development < evals/inc06_collector.py` (ambiente recriado com `APP_ENV=development`) |

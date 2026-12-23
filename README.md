@@ -91,6 +91,12 @@ Cada incidente tem uma revisão própria, com reprodução, causa, alternativas,
 
 O comando `python3 -m evals.micro_entrega --through N` executa exclusivamente os incidentes até a etapa N e seus controles. Para reproduzir a falha na revisão anterior, `python3 -m evals.micro_entrega --only N --expect-fail` exige uma falha concreta, sem erro do avaliador. O gate integral `python3 -m evals.gate` continua obrigatório para a entrega final e verifica também o golden dataset.
 
+## Verificações reforçadas
+
+Além da suíte pareada, o workflow de regressão executa os cenários independentes de cache frio, revogação total após reinício, relógio e custo do prefixo, retenção e republicação documental, defesa da saída e filtragem do Collector. Os cenários usam ambientes descartáveis. As etapas já homologadas continuam a ser exercitadas em cada revisão posterior. Na versão integral, o workflow também roda em pushes e PRs para a `main`.
+
+[Comandos e escopo dos testes](evals/README.md#verificações-reforçadas) · [Gate integral após os reforços](docs/incidents/evidencias/INC-06/terminal-gate-reforcado.png).
+
 ## Incidentes
 
 Os comandos de reprodução em cada diagnóstico se referem à aplicação da tag `v1-baseline`, em ambiente limpo. O [enunciado original](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2/blob/465b4efc19c37871ea71ff9b55c522fb255d4180/README.md) contém o roteiro completo do avaliador.

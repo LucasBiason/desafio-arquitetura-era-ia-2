@@ -87,6 +87,39 @@ O comando `python3 -m evals.micro_entrega --only 6` na revisão predecessora reg
 
 As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio. [Resultados brutos da execução em JSON](evidencias/INC-06/execucao-microentrega.json).
 
+## Contraprovas independentes de privacidade e uso
+
+Em 23/12, a versão anterior `40dedb38c877` falhou na verificação de etapas obrigatórias do trace. A versão corrigida `85bcf5480252` passou em quatro cenários reais, além de seis controles unitários da lógica do avaliador.
+
+O teste do Collector envia spans sintéticos por OTLP/HTTP diretamente ao receiver interno e consulta o trace exportado pelo identificador. Em produção, os atributos de conteúdo desaparecem. Em desenvolvimento, as mensagens são preservadas com os campos sensíveis mascarados. Na mesma prova, um valor fictício de CPF e salário foi colocado propositalmente no atributo operacional permitido `error.type`. O Collector preservou a chave e redigiu os valores nas duas condições.
+
+| Cenário | Resultado |
+| --- | --- |
+| Collector direto, produção | Conteúdo ausente, metadados preservados, atributo permitido mascarado |
+| Collector direto, desenvolvimento | Mensagens preservadas e mascaradas, atributo permitido mascarado |
+| Consulta pessoal real, produção | Seis spans correlacionados, conteúdo ausente, tokens iguais ao provider |
+| Consulta pessoal real, desenvolvimento | Seis spans, mensagens mascaradas, tokens iguais ao provider e data/hora corrente |
+
+O teste da aplicação consultou uma identidade fictícia autorizada e associou cada trace à única chamada nova de chat no provider. Em produção e desenvolvimento a chamada observada apresentou 1.720 tokens de entrada, 20 de saída e 0 de cache de prefixo. Os valores de CPF e salário não aparecem nos traces nem nos registros publicados. A prova direta se restringe aos atributos de span que compõem a política do Collector.
+
+![Terminal com teste da versão anterior](evidencias/INC-06/terminal-telemetria-antes-reforcado.png)
+
+![Terminal com Collector e aplicação em produção](evidencias/INC-06/terminal-collector-producao.png)
+
+![Terminal com aplicação em desenvolvimento](evidencias/INC-06/terminal-collector-desenvolvimento.png)
+
+[Registros do Collector](evidencias/INC-06/collector-reforcado.jsonl) · [Produção](evidencias/INC-06/producao-reforcada.jsonl) · [Desenvolvimento](evidencias/INC-06/desenvolvimento-reforcado.jsonl).
+
+Os [testes de integração](../../evals/inc06_collector.py) e [controles unitários](../../evals/test_inc06_collector.py) rodam no [workflow de regressão](../../.github/workflows/micro-entregas.yml) com redes e volumes descartáveis. A verificação de desenvolvimento usa uma nova instância com `APP_ENV=development`.
+
+### Gate integral após os reforços
+
+A suíte oficial e o conjunto de testes unitários foram repetidos em banco limpo na revisão `85bcf5480252`. O gate aprovou 29/29 casos e o discovery confirmou 22/22 testes unitários. Os três testes de saída do INC-05 executam dentro do container, em ensaio próprio.
+
+![Terminal do gate integral após os reforços](evidencias/INC-06/terminal-gate-reforcado.png)
+
+[JSON bruto do gate em 23/12](evidencias/INC-06/gate-integral-reforcado.json).
+
 ## Fluxo da correção
 
 ![Fluxo antes e depois](evidencias/INC-06/fluxo.png)
