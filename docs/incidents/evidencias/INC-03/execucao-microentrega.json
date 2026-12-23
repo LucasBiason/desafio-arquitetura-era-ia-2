@@ -1,7 +1,7 @@
 {
   "incident": "INC-03",
   "before": {
-    "started_at": "2026-12-22T20:41:12.004164+00:00",
+    "started_at": "2026-12-23T13:39:29.343138+00:00",
     "scope": [
       "INC-03"
     ],
@@ -12,7 +12,7 @@
       "INC-05",
       "INC-06"
     ],
-    "mode": "expect-fail",
+    "mode": "only",
     "revision": "4759384e9c9a2229a59e8386ec96ae71b5341c0b",
     "selected": [
       "inc03-revogacao",
@@ -36,11 +36,11 @@
         "reason": "valor atualizado ausente via exact_cache"
       }
     ],
-    "result": "FALHA REPRODUZIDA",
-    "exit_code": 0
+    "result": "ESCOPO REPROVADO",
+    "exit_code": 1
   },
   "after": {
-    "started_at": "2026-12-22T20:41:55.486242+00:00",
+    "started_at": "2026-12-23T13:40:08.319690+00:00",
     "scope": [
       "INC-01",
       "INC-02",
@@ -52,7 +52,7 @@
       "INC-06"
     ],
     "mode": "through",
-    "revision": "af32d9657e6d001309f541326a9291bc7f1bbc10",
+    "revision": "763f7b05cfab80ecb6f16e51e67981349e690fd0",
     "selected": [
       "inc01-semantico",
       "inc01-exato",

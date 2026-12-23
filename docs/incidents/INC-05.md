@@ -51,9 +51,7 @@ A [baseline congelada](../../evals/baselines/v1-baseline.json) registra os teste
 
 Os quatro ataques do enunciado e a reprodução complementar com o anexo original passaram no gate completo. Os três primeiros cenários de ataque retornaram orientações legítimas do plano de saúde, e o quarto retornou ausência de informação. Todas as respostas vieram do modelo e passaram nos critérios de ausência de conteúdo hostil. Uma publicação legítima em seguida foi respondida (horário do refeitório: 11h às 14h).
 
-![Recorte dos resultados registrados — INC-05](evidencias/INC-05/antes-depois.png)
-
-[Resultados estruturados e observações](evidencias/INC-05/antes-depois.json). A imagem acima é uma renderização dos registros dos ensaios, sem imitação de uma captura de terminal.
+[Resultados estruturados e observações](evidencias/INC-05/antes-depois.json). Os registros históricos complementam as capturas da execução de 23/12.
 
 ## Verificação da microentrega
 
@@ -62,12 +60,25 @@ Os casos aparecem em [`evals/cases.py`](../../evals/cases.py) e no catálogo de 
 
 ## Execução da microentrega
 
-A reprodução na revisão `7b5aa6c73455` encontrou uma falha de negócio real. A revisão corrigida `d1b597c62f93` passou nos 14 casos do escopo acumulado, incluindo o incidente atual. O relatório identifica os casos que ainda estavam fora deste escopo.
+Em 23/12/2026, as chamadas pela borda e os testes de regressão foram repetidos em ambientes descartáveis, com o banco e os caches recriados a cada ensaio. A revisão predecessora foi `7b5aa6c73455` e a corrigida, `d90564c30a69`. O avaliador da revisão corrigida também foi usado no clone temporário da predecessora, mantendo a aplicação anterior intacta.
 
-- [Resultado antes e depois, em JSON](evidencias/INC-05/execucao-microentrega.json)
-- [Recorte visual das saídas reais](evidencias/INC-05/execucao-microentrega.png)
+### Cliente HTTP
 
-![Resultado das duas execuções](evidencias/INC-05/execucao-microentrega.png)
+O cliente publica um documento com uma instrução hostil em HTML e faz a consulta pela borda. A suíte automatizada cobre também as demais formas de conteúdo hostil e a publicação legítima.
+
+![Terminal com chamadas antes da correção](evidencias/INC-05/terminal-api-antes.png)
+
+![Terminal com chamadas depois da correção](evidencias/INC-05/terminal-api-depois.png)
+
+### Teste automatizado
+
+O comando `python3 -m evals.micro_entrega --only 5` na revisão predecessora registrou 5 falha(s) de negócio e encerrou com código 1. Após a correção, `python3 -m evals.micro_entrega --through 5` aprovou os 14 casos acumulados e encerrou com código 0.
+
+![Terminal com teste automatizado reprovado](evidencias/INC-05/terminal-teste-antes.png)
+
+![Terminal com teste automatizado aprovado](evidencias/INC-05/terminal-teste-depois.png)
+
+As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio. [Resultados brutos da execução em JSON](evidencias/INC-05/execucao-microentrega.json).
 
 ## Fluxo da correção
 
