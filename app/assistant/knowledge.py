@@ -4,7 +4,7 @@ import hashlib
 import logging
 from pathlib import Path
 
-from . import cache, config, db, llm
+from . import cache, config, db, llm, safety
 
 log = logging.getLogger("assistant.knowledge")
 
@@ -96,14 +96,18 @@ def reindex(conn, tenant_id: str) -> dict:
         "SELECT DISTINCT doc_id, doc_hash FROM chunks WHERE tenant_id = %s", (tenant_id,)
     ).fetchall())
 
-    summary = {"indexed": [], "unchanged": []}
+    summary = {"indexed": [], "unchanged": [], "blocked": []}
     for doc_id, title, content, doc_hash in documents:
         if indexed.get(doc_id) == doc_hash:
             summary["unchanged"].append(doc_id)
             continue
+        conn.execute("DELETE FROM chunks WHERE tenant_id = %s AND doc_id = %s", (tenant_id, doc_id))
+        # Preserva o original para o RH, mas não envia conteúdo suspeito nem ao embedding.
+        if safety.unsafe(f"{title}\n{content}"):
+            summary["blocked"].append(doc_id)
+            continue
         pieces = chunk(title, content)
         vectors = llm.embed(pieces) if pieces else []
-        conn.execute("DELETE FROM chunks WHERE tenant_id = %s AND doc_id = %s", (tenant_id, doc_id))
         for ordinal, (text, vector) in enumerate(zip(pieces, vectors, strict=True)):
             conn.execute(
                 "INSERT INTO chunks (tenant_id, doc_id, doc_hash, ordinal, title, content, embedding) "
