@@ -49,3 +49,9 @@ def save(tenant_id: str, question: str, embedding: list[float], response: dict) 
             "INSERT INTO semantic_cache (tenant_id, embedding, response) VALUES (%s, %s::vector, %s)",
             (tenant_id, db.vector_literal(embedding), Jsonb(response)),
         )
+
+
+def invalidate(conn, tenant_id: str) -> None:
+    """Usa a mesma transação que altera a base e os trechos da empresa."""
+    conn.execute("DELETE FROM answer_cache WHERE tenant_id = %s", (tenant_id,))
+    conn.execute("DELETE FROM semantic_cache WHERE tenant_id = %s", (tenant_id,))
