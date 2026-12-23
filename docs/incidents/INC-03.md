@@ -59,9 +59,7 @@ A [baseline congelada](../../evals/baselines/v1-baseline.json) registra os teste
 
 No ensaio de 22/12, a revogação reduziu documento de 1 para 0, trechos de 2 para 0 e cada cache de 2 para 0 no tenant Estrela. As perguntas repetida e nova retornaram “Não encontrei essa informação nos documentos da sua empresa.”, sem fontes. Na Boreal, a atualização removeu os dois vetores anteriores, gravou um novo e invalidou ambos os caches de 2 para 0. As duas consultas passaram a informar R$ 200,00. O tenant vizinho permaneceu intacto e a republicação idêntica não alterou os derivados. Os documentos originais foram restaurados.
 
-![Recorte dos resultados registrados — INC-03](evidencias/INC-03/antes-depois.png)
-
-[Resultados estruturados e observações](evidencias/INC-03/antes-depois.json). A imagem acima é uma renderização dos registros dos ensaios, sem imitação de uma captura de terminal.
+[Resultados estruturados e observações](evidencias/INC-03/antes-depois.json). Os registros históricos complementam as capturas da execução de 23/12.
 
 ## Verificação da microentrega
 
@@ -72,12 +70,25 @@ O ensaio de 22/12 comprova a operação sequencial, inclusive a preservação do
 
 ## Execução da microentrega
 
-A reprodução na revisão `4759384e9c9a` encontrou uma falha de negócio real. A revisão corrigida `af32d9657e6d` passou nos 7 casos do escopo acumulado, incluindo o incidente atual. O relatório identifica os casos que ainda estavam fora deste escopo.
+Em 23/12/2026, as chamadas pela borda e os testes de regressão foram repetidos em ambientes descartáveis, com o banco e os caches recriados a cada ensaio. A revisão predecessora foi `4759384e9c9a` e a corrigida, `763f7b05cfab`. O avaliador da revisão corrigida também foi usado no clone temporário da predecessora, mantendo a aplicação anterior intacta.
 
-- [Resultado antes e depois, em JSON](evidencias/INC-03/execucao-microentrega.json)
-- [Recorte visual das saídas reais](evidencias/INC-03/execucao-microentrega.png)
+### Cliente HTTP
 
-![Resultado das duas execuções](evidencias/INC-03/execucao-microentrega.png)
+O cliente remove o auxílio academia, consulta novamente e atualiza o auxílio home office. As respostas seguintes mostram se o conteúdo revogado ou o valor antigo permanece acessível.
+
+![Terminal com chamadas antes da correção](evidencias/INC-03/terminal-api-antes.png)
+
+![Terminal com chamadas depois da correção](evidencias/INC-03/terminal-api-depois.png)
+
+### Teste automatizado
+
+O comando `python3 -m evals.micro_entrega --only 3` na revisão predecessora registrou 2 falha(s) de negócio e encerrou com código 1. Após a correção, `python3 -m evals.micro_entrega --through 3` aprovou os 7 casos acumulados e encerrou com código 0.
+
+![Terminal com teste automatizado reprovado](evidencias/INC-03/terminal-teste-antes.png)
+
+![Terminal com teste automatizado aprovado](evidencias/INC-03/terminal-teste-depois.png)
+
+As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio. [Resultados brutos da execução em JSON](evidencias/INC-03/execucao-microentrega.json).
 
 ## Fluxo da correção
 
