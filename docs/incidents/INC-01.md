@@ -81,6 +81,41 @@ Em ambientes recém-criados, `python3 -m evals.micro_entrega --only 1` reprovou 
 
 As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio, com os comandos e saídas do processo. [Resultados brutos da execução em JSON](evidencias/INC-01/execucao-microentrega.json).
 
+## Verificação independente de cache frio
+
+O resultado da suíte acumulada de 23/12 inclui um acerto semântico no teste exato porque a consulta anterior já havia aquecido a Boreal. Para observar diretamente a primeira consulta na fronteira entre empresas, executamos dois cenários adicionais com o banco e os caches recriados entre eles. Os testes usam as identidades fictícias existentes e a rota `/ask`.
+
+Em cada cenário, Ana aquece o cache da Estrela. A primeira consulta do Bruno, da Boreal, precisa chegar ao modelo e devolver exclusivamente a política da Boreal, com a fonte `vale-alimentacao`. Daniela, também da Boreal, consulta a mesma política em seguida. No caso exato, repete a pergunta de Bruno. No semântico, muda a formulação.
+
+| Verificação | Cenário exato | Cenário semântico |
+| --- | --- | --- |
+| Primeira consulta da Boreal | `model` | `model` |
+| Política e fonte da Boreal | Correta | Correta |
+| Repetição por Daniela | `exact_cache` | `semantic_cache` |
+| Chamadas ao provider após a primeira consulta → após Daniela | 13 → 13 | 13 → 14 |
+| Chamadas de chat após a primeira consulta → após Daniela | 2 → 2 | 2 → 2 |
+| Código de saída | 0 | 0 |
+
+No cenário semântico, a única chamada adicional foi um embedding bem-sucedido. Ambas as execuções foram realizadas em 23/12 na revisão `d52a01f562b9`.
+
+![Terminal do teste independente de cache exato](evidencias/INC-01/terminal-cache-frio-exato.png)
+
+![Terminal do teste independente de cache semântico](evidencias/INC-01/terminal-cache-frio-semantico.png)
+
+[Resultado bruto do teste exato](evidencias/INC-01/cache-frio-exato.json) · [Resultado bruto do teste semântico](evidencias/INC-01/cache-frio-semantico.json).
+
+O [executor](../../evals/inc01_cold.py) faz chamadas HTTP e valida a resposta, a fonte, a origem e as chamadas bem-sucedidas ao provider. O [workflow](../../.github/workflows/micro-entregas.yml) executa os dois cenários com volumes novos. Para repetir localmente, use um clone descartável, com o arquivo `.env` criado a partir de `.env.example`.
+
+```sh
+docker compose down -v
+docker compose up -d --build --wait
+python3 -m evals.inc01_cold --case exact
+docker compose down -v
+docker compose up -d --no-build --wait
+python3 -m evals.inc01_cold --case semantic
+docker compose down -v
+```
+
 ## Fluxo da correção
 
 ![Fluxo antes e depois](evidencias/INC-01/fluxo.png)

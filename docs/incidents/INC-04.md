@@ -79,13 +79,35 @@ O cliente envia duas perguntas inéditas e consulta o registro de chamadas do pr
 
 ### Teste automatizado
 
-O comando `python3 -m evals.micro_entrega --only 4` na revisão predecessora registrou 1 falha(s) de negócio e encerrou com código 1. Após a correção, `python3 -m evals.micro_entrega --through 4` aprovou os 8 casos acumulados e encerrou com código 0.
+O comando `python3 -m evals.micro_entrega --only 4` na revisão predecessora registrou uma falha de negócio e encerrou com código 1. Após a correção, `python3 -m evals.micro_entrega --through 4` aprovou os 8 casos acumulados e encerrou com código 0.
 
 ![Terminal com teste automatizado reprovado](evidencias/INC-04/terminal-teste-antes.png)
 
 ![Terminal com teste automatizado aprovado](evidencias/INC-04/terminal-teste-depois.png)
 
 As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio. [Resultados brutos da execução em JSON](evidencias/INC-04/execucao-microentrega.json).
+
+## Verificação reforçada do relógio e do custo
+
+Em 23/12, executamos dois testes unitários da montagem real das mensagens, injetando dois instantes distintos no relógio, e duas chamadas HTTP reais a partir de uma base descartável. Os testes unitários verificam a data e hora exatas em cada mensagem e a extensão do prefixo compartilhado conforme o contrato do provider simulado. O ensaio HTTP verifica respostas e fontes, um embedding e um chat bem-sucedidos por pergunta, prefixo inicialmente frio e custo compatível com as tarifas publicadas pelo provider.
+
+| Verificação | Predecessora `8ef22720b027` | Corrigida `7c4ae5805d76` |
+| --- | ---: | ---: |
+| Testes unitários | 1/2 | 2/2 |
+| Prefixo comum, em caracteres (teste do relógio) | 39 | 5.799 |
+| Tokens em cache na primeira chamada real | 0 | 0 |
+| Tokens em cache na segunda chamada real | 0 | 1.408 |
+| Custo medido da segunda chamada | US$ 0,00451750 | US$ 0,00134700 |
+
+Na chamada corrigida, o custo calculado dos mesmos tokens sem cache seria US$ 0,00451500. A economia observada foi de US$ 0,00316800, aproximadamente 70,2%. As duas consultas chegaram ao modelo. O teste de relógio manteve as datas corretas na predecessora e na correção, e detectou a perda do reaproveitamento do prefixo na predecessora.
+
+![Terminal — relógio e custo antes da correção](evidencias/INC-04/terminal-prefixo-reforcado-antes.png)
+
+![Terminal — relógio e custo após a correção](evidencias/INC-04/terminal-prefixo-reforcado-depois.png)
+
+[JSON antes](evidencias/INC-04/prefixo-reforcado-antes.json) · [JSON depois](evidencias/INC-04/prefixo-reforcado-depois.json).
+
+O [teste unitário](../../evals/test_inc04_prompt.py) e o [teste HTTP](../../evals/inc04_prefix.py) integram o [workflow de regressão](../../.github/workflows/micro-entregas.yml) desde esta etapa. Em clone descartável e com base limpa, execute `python3 -m unittest -v evals.test_inc04_prompt` e `python3 -m evals.inc04_prefix`. O horário em uma chamada real também é conferido na verificação de telemetria do INC-06.
 
 ## Fluxo da correção
 
