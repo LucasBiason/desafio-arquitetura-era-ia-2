@@ -3,7 +3,9 @@
 import argparse
 import json
 import subprocess
+import time
 from contextlib import ExitStack
+from urllib.error import URLError
 
 from .clients import EDGE, ROOT, ask, delete, request, restore
 
@@ -38,7 +40,16 @@ def main():
                 raise RuntimeError(f"A base de {tenant} deveria estar vazia.")
 
         subprocess.run(args.restart, cwd=ROOT, check=True, timeout=180)
-        request(EDGE, "/health")
+        # O container nginx pode estar em execução alguns segundos antes de
+        # começar a encaminhar requisições.
+        for attempt in range(15):
+            try:
+                request(EDGE, "/health")
+                break
+            except URLError:
+                if attempt == 14:
+                    raise
+                time.sleep(1)
         for tenant in originals:
             if documents(tenant):
                 raise RuntimeError(f"Reinício repôs documentos revogados em {tenant}.")
