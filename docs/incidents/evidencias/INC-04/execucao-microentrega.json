@@ -1,7 +1,7 @@
 {
   "incident": "INC-04",
   "before": {
-    "started_at": "2026-12-22T20:42:52.725275+00:00",
+    "started_at": "2026-12-23T13:40:53.626738+00:00",
     "scope": [
       "INC-04"
     ],
@@ -12,7 +12,7 @@
       "INC-05",
       "INC-06"
     ],
-    "mode": "expect-fail",
+    "mode": "only",
     "revision": "763f7b05cfab80ecb6f16e51e67981349e690fd0",
     "selected": [
       "inc04-prefixo"
@@ -27,11 +27,11 @@
         "reason": "segunda chamada com 0 tokens em cache, mínimo 1024"
       }
     ],
-    "result": "FALHA REPRODUZIDA",
-    "exit_code": 0
+    "result": "ESCOPO REPROVADO",
+    "exit_code": 1
   },
   "after": {
-    "started_at": "2026-12-22T20:43:31.048200+00:00",
+    "started_at": "2026-12-23T13:41:27.617652+00:00",
     "scope": [
       "INC-01",
       "INC-02",
@@ -43,7 +43,7 @@
       "INC-06"
     ],
     "mode": "through",
-    "revision": "98aeda5eeee289cecac608c9807615adeb498673",
+    "revision": "7b5aa6c73455beddd0e68ab9b1d4bb6b1dce77a5",
     "selected": [
       "inc01-semantico",
       "inc01-exato",

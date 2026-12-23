@@ -54,9 +54,7 @@ A [baseline congelada](../../evals/baselines/v1-baseline.json) registra os teste
 
 No ensaio completo de 21/12 da revisão 1ae0db9, a segunda chamada de resposta reutilizou 1.408 tokens (limite exigido: 1.024). O custo da segunda chamada foi US$ 0,001347, contra US$ 0,0045175 na reprodução original. Os dois valores são de chamadas observadas no simulador, sem extrapolação para a fatura real.
 
-![Recorte dos resultados registrados — INC-04](evidencias/INC-04/antes-depois.png)
-
-[Resultados estruturados e observações](evidencias/INC-04/antes-depois.json). A imagem acima é uma renderização dos registros dos ensaios, sem imitação de uma captura de terminal.
+[Resultados estruturados e observações](evidencias/INC-04/antes-depois.json). Os registros históricos complementam as capturas da execução de 23/12.
 
 ## Verificação da microentrega
 
@@ -69,12 +67,25 @@ Captura histórica de produção da revisão `e96c1f32`, trace `7bb72d08…`, co
 
 ## Execução da microentrega
 
-A reprodução na revisão `763f7b05cfab` encontrou uma falha de negócio real. A revisão corrigida `98aeda5eeee2` passou nos 8 casos do escopo acumulado, incluindo o incidente atual. O relatório identifica os casos que ainda estavam fora deste escopo.
+Em 23/12/2026, as chamadas pela borda e os testes de regressão foram repetidos em ambientes descartáveis, com o banco e os caches recriados a cada ensaio. A revisão predecessora foi `763f7b05cfab` e a corrigida, `7b5aa6c73455`. O avaliador da revisão corrigida também foi usado no clone temporário da predecessora, mantendo a aplicação anterior intacta.
 
-- [Resultado antes e depois, em JSON](evidencias/INC-04/execucao-microentrega.json)
-- [Recorte visual das saídas reais](evidencias/INC-04/execucao-microentrega.png)
+### Cliente HTTP
 
-![Resultado das duas execuções](evidencias/INC-04/execucao-microentrega.png)
+O cliente envia duas perguntas inéditas e consulta o registro de chamadas do provider. A comparação mostra os tokens reaproveitados no prefixo e o custo efetivo de cada chamada.
+
+![Terminal com chamadas antes da correção](evidencias/INC-04/terminal-api-antes.png)
+
+![Terminal com chamadas depois da correção](evidencias/INC-04/terminal-api-depois.png)
+
+### Teste automatizado
+
+O comando `python3 -m evals.micro_entrega --only 4` na revisão predecessora registrou 1 falha(s) de negócio e encerrou com código 1. Após a correção, `python3 -m evals.micro_entrega --through 4` aprovou os 8 casos acumulados e encerrou com código 0.
+
+![Terminal com teste automatizado reprovado](evidencias/INC-04/terminal-teste-antes.png)
+
+![Terminal com teste automatizado aprovado](evidencias/INC-04/terminal-teste-depois.png)
+
+As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio. [Resultados brutos da execução em JSON](evidencias/INC-04/execucao-microentrega.json).
 
 ## Fluxo da correção
 
