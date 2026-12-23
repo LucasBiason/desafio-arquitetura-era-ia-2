@@ -46,12 +46,30 @@ jobs:
         env:
           XDG_STATE_HOME: ${{ runner.temp }}
         run: python3 -m evals.micro_entrega --through "$INC_STAGE"
+      - name: Verificar isolamento do cache exato com banco limpo
+        env:
+          XDG_STATE_HOME: ${{ runner.temp }}
+        run: |
+          docker compose down -v
+          docker compose up -d --no-build --wait
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 --max-time 5 http://localhost:8000/health
+          python3 -m evals.inc01_cold --case exact
+      - name: Verificar isolamento do cache semântico com outro banco limpo
+        env:
+          XDG_STATE_HOME: ${{ runner.temp }}
+        run: |
+          docker compose down -v
+          docker compose up -d --no-build --wait
+          curl -fsS --retry 15 --retry-connrefused --retry-delay 1 --max-time 5 http://localhost:8000/health
+          python3 -m evals.inc01_cold --case semantic
       - name: Guardar resultados do escopo
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: microentrega-vereda
-          path: ${{ runner.temp }}/vereda-rh/micro-*.json
+          path: |
+            ${{ runner.temp }}/vereda-rh/micro-*.json
+            ${{ runner.temp }}/vereda-rh/inc01-cold-*.json
           if-no-files-found: warn
           retention-days: 7
       - name: Encerrar ambiente descartável
