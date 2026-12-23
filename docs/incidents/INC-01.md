@@ -52,9 +52,7 @@ A [baseline congelada](../../evals/baselines/v1-baseline.json) registra os teste
 
 No ensaio de 22/12, Ana recebeu R$ 35,00 do modelo, Bruno recebeu a informação da Boreal sem citar `vale-refeicao` em ambas as formas de pergunta, e Carlos recebeu R$ 35,00 da Estrela pelos dois caches. Chamadas no provider: 14 antes e 14 depois do acerto exato. Chamadas de chat: 2 antes e 2 depois do acerto semântico.
 
-![Recorte dos resultados registrados — INC-01](evidencias/INC-01/antes-depois.png)
-
-[Resultados estruturados e observações](evidencias/INC-01/antes-depois.json). A imagem acima é uma renderização dos registros dos ensaios, sem imitação de uma captura de terminal.
+[Registros históricos e observações](evidencias/INC-01/antes-depois.json).
 
 ## Verificação da microentrega
 
@@ -63,12 +61,25 @@ Os casos aparecem em [`evals/cases.py`](../../evals/cases.py) e no catálogo de 
 
 ## Execução da microentrega
 
-A reprodução na revisão `55b79447a704` encontrou uma falha de negócio real. A revisão corrigida `9e827a160460` passou nos 4 casos do escopo acumulado, incluindo o incidente atual. O relatório identifica os casos que ainda estavam fora deste escopo.
+Em 23/12, repetimos as chamadas pela borda em dois ambientes descartáveis, com banco e caches recriados a cada ensaio. A revisão `55b79447a704` conserva a aplicação da baseline. A revisão `958072644458` contém a correção. O executor de microentregas foi disponibilizado no clone temporário da baseline para rodar o mesmo contrato de avaliação, sem modificar a aplicação original.
 
-- [Resultado antes e depois, em JSON](evidencias/INC-01/execucao-microentrega.json)
-- [Recorte visual das saídas reais](evidencias/INC-01/execucao-microentrega.png)
+### Chamadas à API
 
-![Resultado das duas execuções](evidencias/INC-01/execucao-microentrega.png)
+Na primeira captura, Bruno recebe o benefício da Estrela por ambos os caches, embora todas as chamadas retornem HTTP 200. Na segunda, as perguntas de Bruno retornam a política da Boreal, enquanto Carlos continua a obter o benefício da Estrela pelo cache exato.
+
+![Terminal com chamadas à API antes da correção](evidencias/INC-01/terminal-api-antes.png)
+
+![Terminal com chamadas à API depois da correção](evidencias/INC-01/terminal-api-depois.png)
+
+### Teste automatizado
+
+Em ambientes recém-criados, `python3 -m evals.micro_entrega --only 1` reprovou os dois casos de isolamento na baseline (código de saída 1). Na versão corrigida, `python3 -m evals.micro_entrega --through 1` aprovou os dois casos e os dois controles de reutilização (código de saída 0).
+
+![Terminal com teste automatizado reprovado](evidencias/INC-01/terminal-teste-antes.png)
+
+![Terminal com teste automatizado aprovado](evidencias/INC-01/terminal-teste-depois.png)
+
+As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio, com os comandos e saídas do processo. [Resultados brutos da execução em JSON](evidencias/INC-01/execucao-microentrega.json).
 
 ## Fluxo da correção
 
