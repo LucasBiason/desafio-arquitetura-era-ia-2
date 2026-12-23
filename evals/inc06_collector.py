@@ -127,6 +127,9 @@ def synthetic_payload(environment):
         "app.question": QUESTION,
         "app.answer": ANSWER,
         "app.prompt": f"CPF: {CPF}; Salário: R$ {SALARY}",
+        # Valor sintético em uma chave permitida: prova a redação também
+        # quando a allowlist de produção não elimina o atributo.
+        "error.type": f"Probe CPF: {CPF}; Salário: R$ {SALARY}",
     }
     genai = {
         "gen_ai.request.model": "gpt-fake-large",
@@ -209,6 +212,10 @@ def check_synthetic(environment):
         CPF not in raw and SALARY not in raw,
         "Collector exportou dado pessoal bruto sintético",
     )
+    check(
+        root.get("error.type") == "Probe CPF: [CPF]; Salário: [VALOR]",
+        "Collector não mascarou valor pessoal em atributo permitido",
+    )
     if environment == "production":
         check(
             not CONTENT_TAGS.intersection(root | chat),
@@ -249,6 +256,7 @@ def check_synthetic(environment):
         else "preservado e mascarado",
         "cpf_salary_raw": False,
         "operational_attributes": True,
+        "allowed_attribute_redacted": True,
     }
     print(json.dumps(result, ensure_ascii=False))
     return result
@@ -265,6 +273,7 @@ def count_new_answers(before_ids):
 
 def await_app_trace(known, started):
     deadline = time.monotonic() + 15
+    partial = False
     while time.monotonic() < deadline:
         traces = get_traces(APP_SERVICE)
         candidates = [
@@ -279,8 +288,12 @@ def await_app_trace(known, started):
         if len(candidates) > 1:
             raise RuntimeError("execução concorrente: mais de uma consulta nova")
         if candidates:
-            return candidates[0], traces
+            partial = True
+            if {"ask", "cache", "retrieval", "chat"} <= span_map(candidates[0]).keys():
+                return candidates[0], traces
         time.sleep(0.25)
+    if partial:
+        raise CheckFailure("trace sem as etapas obrigatórias")
     raise RuntimeError("trace da consulta não chegou ao Jaeger")
 
 

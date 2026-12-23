@@ -7,12 +7,19 @@ from unittest.mock import patch
 from . import inc06_collector as target
 
 
-def simulated_jaeger(environment, *, leaking=False, missing_usage=False):
+def simulated_jaeger(
+    environment, *, leaking=False, missing_usage=False, unmasked_allowed=False
+):
     trace_id, payload, operational, genai, messages = target.synthetic_payload(
         environment
     )
     src = payload["resourceSpans"][0]["scopeSpans"][0]["spans"]
     root_tags = dict(operational)
+    root_tags["error.type"] = (
+        f"Probe CPF: {target.CPF}; Salário: R$ {target.SALARY}"
+        if unmasked_allowed
+        else "Probe CPF: [CPF]; Salário: [VALOR]"
+    )
     chat_tags = dict(genai)
     if environment == "development":
         messages[1]["content"] = (
@@ -67,6 +74,27 @@ class CollectorProbeTests(unittest.TestCase):
     def test_operational_metadata_cannot_disappear(self):
         with self.assertRaises(target.CheckFailure):
             self.evaluate("production", missing_usage=True)
+
+    def test_production_rejects_unmasked_value_in_allowed_attribute(self):
+        with self.assertRaises(target.CheckFailure):
+            self.evaluate("production", unmasked_allowed=True)
+
+    def test_waits_for_remaining_spans_in_a_partial_trace(self):
+        partial = {
+            "traceID": "probe",
+            "spans": [{"operationName": "ask", "startTime": 2}],
+        }
+        full = {
+            "traceID": "probe",
+            "spans": partial["spans"]
+            + [{"operationName": name} for name in ("cache", "retrieval", "chat")],
+        }
+        with (
+            patch.object(target, "get_traces", side_effect=[[partial], [full]]),
+            patch.object(target.time, "sleep"),
+        ):
+            trace, _ = target.await_app_trace(set(), 1)
+        self.assertEqual(trace, full)
 
 
 if __name__ == "__main__":
