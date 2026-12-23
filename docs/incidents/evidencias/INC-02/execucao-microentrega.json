@@ -1,7 +1,7 @@
 {
   "incident": "INC-02",
   "before": {
-    "started_at": "2026-12-22T20:39:45.974886+00:00",
+    "started_at": "2026-12-23T13:38:17.418723+00:00",
     "scope": [
       "INC-02"
     ],
@@ -12,7 +12,7 @@
       "INC-05",
       "INC-06"
     ],
-    "mode": "expect-fail",
+    "mode": "only",
     "revision": "958072644458298ac25cfc011c2beac24d18cc29",
     "selected": [
       "inc02-saldo"
@@ -27,11 +27,11 @@
         "reason": "saldo esperado de 7 dias ausente ou com fonte indevida (exact_cache)"
       }
     ],
-    "result": "FALHA REPRODUZIDA",
-    "exit_code": 0
+    "result": "ESCOPO REPROVADO",
+    "exit_code": 1
   },
   "after": {
-    "started_at": "2026-12-22T20:40:24.727745+00:00",
+    "started_at": "2026-12-23T13:38:49.453479+00:00",
     "scope": [
       "INC-01",
       "INC-02"
@@ -43,7 +43,7 @@
       "INC-06"
     ],
     "mode": "through",
-    "revision": "0e6debf12970938c0853af9d9f5c689028b04167",
+    "revision": "4759384e9c9a2229a59e8386ec96ae71b5341c0b",
     "selected": [
       "inc01-semantico",
       "inc01-exato",
