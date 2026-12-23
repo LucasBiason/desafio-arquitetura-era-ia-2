@@ -97,6 +97,8 @@ A segunda camada foi testada dentro do próprio container com o método real de 
 
 ![Terminal com contraprovas da versão anterior](evidencias/INC-05/terminal-arquitetura-antes.png)
 
+![Terminal do teste de saída reprovado em ensaio separado](evidencias/INC-05/terminal-saida-antes.png)
+
 ![Terminal com as contraprovas aprovadas](evidencias/INC-05/terminal-arquitetura-depois.png)
 
 ![Terminal do ciclo documental detalhado, revisão 1b1b8bf](evidencias/INC-05/terminal-ciclo-documento.png)
