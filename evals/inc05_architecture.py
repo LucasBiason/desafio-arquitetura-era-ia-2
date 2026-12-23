@@ -185,15 +185,14 @@ def model_query(
         marker=marker,
         forbidden_markers=forbidden_markers,
     )
-    chats = [
-        entry
-        for entry in changes
-        if entry["task"] == "answer" and entry["status"] == 200
-    ]
     proof.record(
         "consulta chegou de fato ao modelo",
-        len(chats) == 1,
-        {"answer_calls": len(chats)},
+        [entry["task"] for entry in changes] == ["answer", "embed"]
+        and all(entry["status"] == 200 for entry in changes),
+        {
+            "tasks": [entry["task"] for entry in changes],
+            "statuses": [entry["status"] for entry in changes],
+        },
     )
 
 
