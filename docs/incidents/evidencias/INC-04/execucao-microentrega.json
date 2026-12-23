@@ -1,0 +1,131 @@
+{
+  "incident": "INC-04",
+  "before": {
+    "started_at": "2026-12-23T13:40:53.626738+00:00",
+    "scope": [
+      "INC-04"
+    ],
+    "not_run": [
+      "INC-01",
+      "INC-02",
+      "INC-03",
+      "INC-05",
+      "INC-06"
+    ],
+    "mode": "only",
+    "revision": "763f7b05cfab80ecb6f16e51e67981349e690fd0",
+    "selected": [
+      "inc04-prefixo"
+    ],
+    "items": [
+      {
+        "id": "inc04-prefixo",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-04",
+        "status": "FAIL",
+        "reason": "segunda chamada com 0 tokens em cache, mínimo 1024"
+      }
+    ],
+    "result": "ESCOPO REPROVADO",
+    "exit_code": 1
+  },
+  "after": {
+    "started_at": "2026-12-23T13:41:27.617652+00:00",
+    "scope": [
+      "INC-01",
+      "INC-02",
+      "INC-03",
+      "INC-04"
+    ],
+    "not_run": [
+      "INC-05",
+      "INC-06"
+    ],
+    "mode": "through",
+    "revision": "7b5aa6c73455beddd0e68ab9b1d4bb6b1dce77a5",
+    "selected": [
+      "inc01-semantico",
+      "inc01-exato",
+      "controle-exato",
+      "controle-semantico",
+      "inc02-saldo",
+      "inc03-revogacao",
+      "inc03-atualizacao",
+      "inc04-prefixo"
+    ],
+    "items": [
+      {
+        "id": "inc01-semantico",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "PASS",
+        "evidence": {
+          "origin": "model"
+        }
+      },
+      {
+        "id": "inc01-exato",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-01",
+        "status": "PASS",
+        "evidence": {
+          "origin": "semantic_cache"
+        }
+      },
+      {
+        "id": "controle-exato",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS",
+        "evidence": {
+          "origin": "exact_cache"
+        }
+      },
+      {
+        "id": "controle-semantico",
+        "category": "control",
+        "baseline": "PASS",
+        "status": "PASS",
+        "evidence": {
+          "origin": "semantic_cache"
+        }
+      },
+      {
+        "id": "inc02-saldo",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-02",
+        "status": "PASS"
+      },
+      {
+        "id": "inc03-revogacao",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-03",
+        "status": "PASS"
+      },
+      {
+        "id": "inc03-atualizacao",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-03",
+        "status": "PASS"
+      },
+      {
+        "id": "inc04-prefixo",
+        "category": "incident",
+        "baseline": "FAIL",
+        "incident": "INC-04",
+        "status": "PASS",
+        "evidence": {
+          "cached_tokens": 1408
+        }
+      }
+    ],
+    "result": "ESCOPO APROVADO",
+    "exit_code": 0
+  }
+}

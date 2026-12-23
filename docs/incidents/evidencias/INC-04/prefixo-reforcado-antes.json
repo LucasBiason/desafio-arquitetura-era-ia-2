@@ -1,0 +1,59 @@
+{
+  "started_at": "2026-12-23T15:30:25.582068+00:00",
+  "queries": [
+    {
+      "question": "Qual a operadora do plano de saúde?",
+      "answer": "O plano de saúde da Metalúrgica Boreal é oferecido pela operadora Vida Plena, sem coparticipação.",
+      "sources": [
+        {
+          "document_id": "plano-saude",
+          "title": "Plano de saúde"
+        }
+      ],
+      "origin": "model"
+    },
+    {
+      "question": "As férias coletivas são descontadas do saldo?",
+      "answer": "A Metalúrgica Boreal concede 10 dias de férias coletivas entre o Natal e o Ano-Novo, descontados do saldo de cada colaborador.",
+      "sources": [
+        {
+          "document_id": "ferias",
+          "title": "Política de férias"
+        }
+      ],
+      "origin": "model"
+    }
+  ],
+  "answers": [
+    {
+      "id": "66f70282f7f8",
+      "ts": "2026-12-23T15:30:25.713+00:00",
+      "model": "gpt-fake-large",
+      "status": 200,
+      "input_tokens": 1657,
+      "cached_tokens": 0,
+      "output_tokens": 35,
+      "duration_ms": 1315,
+      "cost_usd": "0.00449250",
+      "equivalent_uncached_usd": "0.00449250",
+      "saving_usd": "0.00000000"
+    },
+    {
+      "id": "1dbd31b2ed81",
+      "ts": "2026-12-23T15:30:27.165+00:00",
+      "model": "gpt-fake-large",
+      "status": 200,
+      "input_tokens": 1643,
+      "cached_tokens": 0,
+      "output_tokens": 41,
+      "duration_ms": 1368,
+      "cost_usd": "0.00451750",
+      "equivalent_uncached_usd": "0.00451750",
+      "saving_usd": "0.00000000"
+    }
+  ],
+  "revision": "8ef22720b02795980a175db89c904d3906edf8d2",
+  "status": "FAIL",
+  "reason": "segunda chamada deve reaproveitar 1.024 tokens ou mais",
+  "exit_code": 1
+}

@@ -1,0 +1,105 @@
+{
+  "incidente": "INC-04",
+  "tipo": "Recorte estruturado de registros efetivamente executados; não substitui o teste da microentrega.",
+  "baseline": {
+    "revisao": "55b79447a7048c55be98a74e09648b321789da38",
+    "arquivo": "evals/baselines/v1-baseline.json",
+    "sha256_arquivo_completo": "6ab0a08a72440f5d3e08504990e03588dd94421ce0c15e78d88809a950660547",
+    "iniciado": "2026-12-21T20:31:13.108788+00:00",
+    "items": [
+      {
+        "id": "inc04-prefixo",
+        "category": "incident",
+        "incident": "INC-04",
+        "status": "FAIL",
+        "reason": "segunda chamada com 0 tokens em cache, mínimo 1024"
+      }
+    ]
+  },
+  "candidata_historica": {
+    "revisao": "1ae0db963ab3e681168f2012d54b6aeb181ebd62",
+    "sha256_relatorio_completo": "aa7130421d63b29a5a28380b4c69fedc1666783949895aff84b33bdaeea83b81",
+    "iniciado": "2026-12-21T20:56:49.787434+00:00",
+    "items": [
+      {
+        "id": "inc04-prefixo",
+        "category": "incident",
+        "incident": "INC-04",
+        "status": "PASS",
+        "evidence": {
+          "cached_tokens": 1408
+        }
+      }
+    ]
+  },
+  "observacoes": {
+    "revisao": "1ae0db963ab3e681168f2012d54b6aeb181ebd62",
+    "iniciado": "2026-12-21T20:54:29.364002+00:00",
+    "observacoes_final": {
+      "consulta1": {
+        "status": 200,
+        "data": {
+          "answer": "O plano de saúde da Metalúrgica Boreal é oferecido pela operadora Vida Plena, sem coparticipação.",
+          "sources": [
+            {
+              "document_id": "plano-saude",
+              "title": "Plano de saúde"
+            }
+          ],
+          "origin": "model"
+        }
+      },
+      "consulta2": {
+        "status": 200,
+        "data": {
+          "answer": "A Metalúrgica Boreal concede 10 dias de férias coletivas entre o Natal e o Ano-Novo, descontados do saldo de cada colaborador.",
+          "sources": [
+            {
+              "document_id": "ferias",
+              "title": "Política de férias"
+            }
+          ],
+          "origin": "model"
+        }
+      },
+      "chamadas_answer": [
+        {
+          "id": "bac703fb09a5",
+          "ts": "2026-12-21T20:54:39.142+00:00",
+          "model": "gpt-fake-large",
+          "task": "answer",
+          "status": 200,
+          "input_tokens": 1642,
+          "cached_tokens": 1408,
+          "output_tokens": 41,
+          "cost_usd": 0.001347,
+          "duration_ms": 805
+        },
+        {
+          "id": "1d7b6867daee",
+          "ts": "2026-12-21T20:54:37.726+00:00",
+          "model": "gpt-fake-large",
+          "task": "answer",
+          "status": 200,
+          "input_tokens": 1645,
+          "cached_tokens": 0,
+          "output_tokens": 35,
+          "cost_usd": 0.0044625,
+          "duration_ms": 1310
+        }
+      ]
+    },
+    "baseline_medida": {
+      "call1": {
+        "input_tokens": 1645,
+        "cached_tokens": 0,
+        "cost_usd": 0.0044625
+      },
+      "call2": {
+        "input_tokens": 1643,
+        "cached_tokens": 0,
+        "cost_usd": 0.0045175
+      }
+    }
+  }
+}
