@@ -52,9 +52,7 @@ A [baseline congelada](../../evals/baselines/v1-baseline.json) registra os teste
 
 No ensaio de 22/12, Ana recebeu 18 dias, Carlos recebeu 7 e, após a alteração do RH, 5. Ao restaurar o cadastro, recebeu 7 de novo. As quatro respostas vieram do modelo, com fontes vazias. A contagem de chamadas de chat mudou de 2 para 5 nas três consultas iniciais, como esperado.
 
-![Recorte dos resultados registrados — INC-02](evidencias/INC-02/antes-depois.png)
-
-[Resultados estruturados e observações](evidencias/INC-02/antes-depois.json). A imagem acima é uma renderização dos registros dos ensaios, sem imitação de uma captura de terminal.
+[Resultados estruturados e observações](evidencias/INC-02/antes-depois.json). Os registros históricos complementam as capturas da execução de 23/12.
 
 ## Verificação da microentrega
 
@@ -63,12 +61,25 @@ Os casos aparecem em [`evals/cases.py`](../../evals/cases.py) e no catálogo de 
 
 ## Execução da microentrega
 
-A reprodução na revisão `958072644458` encontrou uma falha de negócio real. A revisão corrigida `0e6debf12970` passou nos 5 casos do escopo acumulado, incluindo o incidente atual. O relatório identifica os casos que ainda estavam fora deste escopo.
+Em 23/12/2026, as chamadas pela borda e os testes de regressão foram repetidos em ambientes descartáveis, com o banco e os caches recriados a cada ensaio. A revisão predecessora foi `958072644458` e a corrigida, `4759384e9c9a`. O avaliador da revisão corrigida também foi usado no clone temporário da predecessora, mantendo a aplicação anterior intacta.
 
-- [Resultado antes e depois, em JSON](evidencias/INC-02/execucao-microentrega.json)
-- [Recorte visual das saídas reais](evidencias/INC-02/execucao-microentrega.png)
+### Cliente HTTP
 
-![Resultado das duas execuções](evidencias/INC-02/execucao-microentrega.png)
+O cliente consulta Ana e Carlos, altera o saldo de Carlos no RH e consulta novamente. Antes, o cache compartilhava o saldo. Depois, cada consulta retorna o cadastro atual do colaborador.
+
+![Terminal com chamadas antes da correção](evidencias/INC-02/terminal-api-antes.png)
+
+![Terminal com chamadas depois da correção](evidencias/INC-02/terminal-api-depois.png)
+
+### Teste automatizado
+
+O comando `python3 -m evals.micro_entrega --only 2` na revisão predecessora registrou 1 falha(s) de negócio e encerrou com código 1. Após a correção, `python3 -m evals.micro_entrega --through 2` aprovou os 5 casos acumulados e encerrou com código 0.
+
+![Terminal com teste automatizado reprovado](evidencias/INC-02/terminal-teste-antes.png)
+
+![Terminal com teste automatizado aprovado](evidencias/INC-02/terminal-teste-depois.png)
+
+As quatro imagens são capturas diretas de uma janela de terminal durante o ensaio. [Resultados brutos da execução em JSON](evidencias/INC-02/execucao-microentrega.json).
 
 ## Fluxo da correção
 
